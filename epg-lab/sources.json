@@ -1,7 +1,37 @@
 [
- {"id":"us-epg-ut","url":"https://vcicio.github.io/US-EPG/states/UT.xml.gz","priority":100,"upstreamGroup":"epgshare01","false":true},
- {"id":"epgshare-locals","url":"https://epgshare01.online/epgshare01/epg_ripper_US_LOCALS1.xml.gz","priority":90,"upstreamGroup":"epgshare01","false":true},
- {"id":"epgshare-us","url":"https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz","priority":80,"upstreamGroup":"epgshare01","false":true},
- {"id":"epgtalk-us","url":"https://epgtalk.com/US_guide.xml.gz","priority":70,"upstreamGroup":"unknown","true":true},
- {"id":"epgpw-us","url":"https://epg.pw/xmltv/epg_US.xml.gz","priority":60,"upstreamGroup":"unknown","false":true}
+  {
+    "id": "us-epg-ut",
+    "url": "https://vcicio.github.io/US-EPG/states/UT.xml.gz",
+    "priority": 100,
+    "upstreamGroup": "epgshare01",
+    "enabled": false
+  },
+  {
+    "id": "epgshare-locals",
+    "url": "https://epgshare01.online/epgshare01/epg_ripper_US_LOCALS1.xml.gz",
+    "priority": 90,
+    "upstreamGroup": "epgshare01",
+    "enabled": false
+  },
+  {
+    "id": "epgshare-us",
+    "url": "https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz",
+    "priority": 80,
+    "upstreamGroup": "epgshare01",
+    "enabled": false
+  },
+  {
+    "id": "epgtalk-us",
+    "url": "https://epgtalk.com/US_guide.xml.gz",
+    "priority": 70,
+    "upstreamGroup": "unknown",
+    "enabled": true
+  },
+  {
+    "id": "epgpw-us",
+    "url": "https://epg.pw/xmltv/epg_US.xml.gz",
+    "priority": 60,
+    "upstreamGroup": "unknown",
+    "enabled": false
+  }
 ]
