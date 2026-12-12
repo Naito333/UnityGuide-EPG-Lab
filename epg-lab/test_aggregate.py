@@ -39,7 +39,8 @@ class Tests(unittest.TestCase):
     with tempfile.TemporaryDirectory() as d:
       p=Path(d)/'feed.xml'; p.write_text(xml+'</tv>')
       r,m=parse(p,[{'id':'cnn','name':'CNN','aliases':['CNN']}],now,now+86400)
-    self.assertFalse(r)
+    self.assertEqual(len(r['cnn']),3)
+    self.assertEqual(len(m['sharedSchedules']),1)
     self.assertEqual(len(m['variantCoverage']),2)
     self.assertEqual(m['variantComparisons'][0]['pairs'][0]['status'],'observed_equivalent')
 if __name__=='__main__': unittest.main()

@@ -19,7 +19,10 @@ def compare_schedules(a,b):
     n=len(aa|bb); same=len(aa&bb)
     return dict(status=('observed_equivalent' if n>=3 and aa==bb else 'different' if n>=3 else 'insufficient_data'),compared=n,identical=same,windowStart=start,windowStop=stop)
 
-def parse(path, channels, now, end):
+def parse(path, channels, now, end, reviewed=None):
+    reviewed=reviewed or {}
+    reviewed_targets=set(reviewed.values())
+    shared=[]
     aliases=collections.defaultdict(set)
     for c in channels:
         for a in c['aliases']: aliases[norm(a)].add(c['id'])
@@ -42,6 +45,7 @@ def parse(path, channels, now, end):
                 names=[e.get('id','')]+[x.text or '' for x in e.findall('display-name')]
                 for name in names: ids.update(aliases.get(norm(name),set()))
                 inventory[e.get('id','')]=dict(names=names[1:],matches=sorted(ids),**attributes(names))
+                if e.get('id') in reviewed: ids={reviewed[e.get('id')]}
                 if len(ids)==1: mapping[e.get('id')]=next(iter(ids))
                 elif len(ids)>1: ambiguous+=1
                 root.remove(e)
@@ -60,8 +64,15 @@ def parse(path, channels, now, end):
     # Quarantine rather than silently combining their schedules.
     counts=collections.Counter(mapping.values())
     collisions=sorted(k for k,v in counts.items() if v>1)
-    for k in collisions: records.pop(k,None)
-    matched_ids=set(mapping.values())-set(collisions)
+    for k in collisions:
+        records.pop(k,None)
+        fids=sorted(fid for fid,target in mapping.items() if target==k)
+        # Share only identical complete observed record sets, not partial windows.
+        first=variants[fids[0]]
+        if len(first)>=3 and all(variants[fid]==first for fid in fids[1:]):
+            records[k]=set(first)
+            shared.append(dict(id=k,feedIds=fids,programCount=len(first)))
+    matched_ids=(set(mapping.values())-set(collisions))|{x['id'] for x in shared}
     def diagnostic_key(value):
         value=norm(value)
         value=re.sub(r'\.us$', '', value)
@@ -93,7 +104,7 @@ def parse(path, channels, now, end):
         pairs=list(combinations(sorted(related)[:12],2))
         comparisons.append(dict(id=c['id'],candidateCount=len(related),truncated=len(related)>12,pairs=[dict(left=a,right=b,**compare_schedules(variants[a],variants[b])) for a,b in pairs]))
     variant_coverage=[dict(feedId=fid,programCount=len(items),current=any(a<=now<b for a,b,_ in items)) for fid,items in sorted(variants.items())]
-    return records,dict(variantComparisons=comparisons,variantCoverage=variant_coverage,inventoryCount=len(inventory),inventory=[dict(feedId=k,**v) for k,v in sorted(inventory.items())],unmatched=missing,collisions=collisions,matchedIds=sorted(matched_ids),matched=len(matched_ids),ambiguous=ambiguous,invalid=invalid)
+    return records,dict(sharedSchedules=shared,variantComparisons=comparisons,variantCoverage=variant_coverage,inventoryCount=len(inventory),inventory=[dict(feedId=k,**v) for k,v in sorted(inventory.items())],unmatched=missing,collisions=collisions,matchedIds=sorted(matched_ids),matched=len(matched_ids),ambiguous=ambiguous,invalid=invalid)
 
 def merge(results):
     merged=collections.defaultdict(list); conflicts=0
@@ -125,7 +136,9 @@ def main():
                             total+=len(chunk)
                             if total>256*1024**2 or time.monotonic()-start>180: raise ValueError('download limit')
                             f.write(chunk)
-                records,metrics=parse(path,channels,args.now,args.now+7*86400); results.append((s,records)); row.update(metrics,bytes=path.stat().st_size,programs=sum(map(len,records.values())),current=sum(any(a<=args.now<b for a,b,_ in v) for v in records.values()),status='ok')
+                reviewed=json.loads(Path('mappings.json').read_text()).get(s['id'],{}) if Path('mappings.json').exists() else {}
+                if not set(reviewed.values()) <= {c['id'] for c in channels}: raise ValueError('unknown mapping target')
+                records,metrics=parse(path,channels,args.now,args.now+7*86400,reviewed); results.append((s,records)); row.update(metrics,bytes=path.stat().st_size,programs=sum(map(len,records.values())),current=sum(any(a<=args.now<b for a,b,_ in v) for v in records.values()),status='ok')
         except Exception as e: row.update(status='error',error=str(e))
         row['seconds']=round(time.monotonic()-start,2); stats.append(row)
     merged,conflicts=merge(results); current={k for k,v in merged.items() if any(p['startUtc']<=args.now<p['stopUtc'] for p in v)}; payload=json.dumps(merged,separators=(',',':')).encode(); report=dict(asOf=args.now,channels=len(channels),matchedWithPrograms=len(merged),current=len(current),missingCurrent=[c['name'] for c in channels if c['id'] not in current],conflicts=conflicts,sources=stats,outputBytes=len(payload),gzipBytes=len(gzip.compress(payload)),seconds=round(time.monotonic()-t,2),peakRSSKiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
