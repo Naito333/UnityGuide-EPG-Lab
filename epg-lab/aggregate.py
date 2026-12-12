@@ -1,5 +1,6 @@
 import hashlib, difflib, argparse, collections, datetime as dt, gzip, json, re, tempfile, time, urllib.request, xml.etree.ElementTree as ET, resource
 from pathlib import Path
+from directory import build
 UTC=dt.timezone.utc
 
 def norm(s): return re.sub(r'\s+', ' ', s.strip()).casefold()
@@ -178,7 +179,7 @@ def source_document(sources):
     return '\n'.join(lines)
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('--sources',default='sources.json'); p.add_argument('--channels',default='channels.json'); p.add_argument('--out',default='report.json'); p.add_argument('--local',action='append',default=[],help='source-id=local XMLTV path'); p.add_argument('--schedule',help='optional PRIVATE local output; do not publish without permission'); p.add_argument('--document',default='EPG-SOURCES.md'); p.add_argument('--now',type=int,default=int(time.time())); args=p.parse_args()
+    p=argparse.ArgumentParser(); p.add_argument('--sources',default='sources.json'); p.add_argument('--channels',default='channels.json'); p.add_argument('--out',default='report.json'); p.add_argument('--local',action='append',default=[],help='source-id=local XMLTV path'); p.add_argument('--schedule',help='optional PRIVATE local output; do not publish without permission'); p.add_argument('--document',default='EPG-SOURCES.md'); p.add_argument('--now',type=int,default=int(time.time())); p.add_argument('--register',default='verification-register.json'); args=p.parse_args()
     sources=json.loads(Path(args.sources).read_text()); channels=json.loads(Path(args.channels).read_text()); local=dict(x.split('=',1) for x in args.local); results=[]; stats=[]; t=time.monotonic()
     Path(args.document).write_text(source_document(sources),encoding="utf-8")
     for s in sources:
@@ -224,7 +225,11 @@ def main():
     report['duplicateDisplayNames']=[dict(name=name,ids=ids) for name,ids in sorted(collections.defaultdict(list, {name:[c['id'] for c in channels if c['name']==name] for name in {c['name'] for c in channels}}).items()) if len(ids)>1]
     report['missingCurrentIds']=[c['id'] for c in channels if c['id'] not in current]
     if not results: report['error']='No source processed successfully; inspect source statuses.'
-    Path(args.out).write_text(json.dumps(report,indent=2)); print(json.dumps({**report,"conflictAnalysis":{k:v for k,v in diagnostics.items() if k!="details"},"sources":[{k:v for k,v in r.items() if k not in ("inventory","unmatched","matchedIds","variantComparisons","variantCoverage","discovered")} for r in stats]},indent=2))
+    register=Path(args.register)
+    previous=json.loads(register.read_text()) if register.exists() else {}
+    report['candidateDirectory'],report['verificationRegister']=build(report,channels,previous)
+    register.write_text(json.dumps(report['verificationRegister'],indent=2))
+    Path(args.out).write_text(json.dumps(report,indent=2)); print(json.dumps({**{k:v for k,v in report.items() if k not in ("candidateDirectory","verificationRegister")},"conflictAnalysis":{k:v for k,v in diagnostics.items() if k!="details"},"sources":[{k:v for k,v in r.items() if k not in ("inventory","unmatched","matchedIds","variantComparisons","variantCoverage","discovered")} for r in stats]},indent=2))
     if args.schedule and merged: Path(args.schedule).write_bytes(payload)
     return 0 if merged else 1
 if __name__=='__main__': raise SystemExit(main())
