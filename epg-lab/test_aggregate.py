@@ -43,4 +43,13 @@ class Tests(unittest.TestCase):
     self.assertEqual(len(m['sharedSchedules']),1)
     self.assertEqual(len(m['variantCoverage']),2)
     self.assertEqual(m['variantComparisons'][0]['pairs'][0]['status'],'observed_equivalent')
+ def test_discovery_and_provenance(self):
+    now=stamp('20261212020000 +0000')
+    with tempfile.TemporaryDirectory() as d:
+      p=Path(d)/'feed.xml'; p.write_text('<tv><channel id="new"><display-name>New HD</display-name></channel><programme channel="new" start="20261212020000 +0000" stop="20261212030000 +0000"><title>Private title</title></programme></tv>')
+      r,m=parse(p,[],now,now+86400,source={'id':'test'})
+    self.assertFalse(r); self.assertTrue(m['discovered'][0]['current']); self.assertNotIn('Private title',str(m))
+    records={'x':{(now,now+3600,'A')}}
+    out,c=merge([({'id':'a','priority':2},records),({'id':'b','priority':1},records)])
+    self.assertEqual(out['x'][0]['sources'],['a','b']); self.assertEqual(c,0)
 if __name__=='__main__': unittest.main()

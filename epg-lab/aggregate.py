@@ -1,4 +1,4 @@
-import difflib, argparse, collections, datetime as dt, gzip, json, re, tempfile, time, urllib.request, xml.etree.ElementTree as ET, resource
+import hashlib, difflib, argparse, collections, datetime as dt, gzip, json, re, tempfile, time, urllib.request, xml.etree.ElementTree as ET, resource
 from pathlib import Path
 UTC=dt.timezone.utc
 
@@ -19,8 +19,9 @@ def compare_schedules(a,b):
     n=len(aa|bb); same=len(aa&bb)
     return dict(status=('observed_equivalent' if n>=3 and aa==bb else 'different' if n>=3 else 'insufficient_data'),compared=n,identical=same,windowStart=start,windowStop=stop)
 
-def parse(path, channels, now, end, reviewed=None):
+def parse(path, channels, now, end, reviewed=None, source=None):
     reviewed=reviewed or {}
+    source=source or {}
     reviewed_targets=set(reviewed.values())
     shared=[]
     aliases=collections.defaultdict(set)
@@ -103,8 +104,13 @@ def parse(path, channels, now, end, reviewed=None):
         from itertools import combinations
         pairs=list(combinations(sorted(related)[:12],2))
         comparisons.append(dict(id=c['id'],candidateCount=len(related),truncated=len(related)>12,pairs=[dict(left=a,right=b,**compare_schedules(variants[a],variants[b])) for a,b in pairs]))
+    discovered=[]
+    for fid, info in sorted(inventory.items()):
+        if fid in mapping or info["matches"]: continue
+        items=variants[fid]
+        discovered.append(dict(id="discovered-"+hashlib.sha256((source.get("id", "")+"\0"+fid).encode()).hexdigest()[:24],feedId=fid,names=info["names"],resolutions=info["resolutions"],feedLabels=info["feedLabels"],country=source.get("country","US"),provider=source.get("provider"),programCount=len(items),current=any(a<=now<b for a,b,_ in items),reviewRequired=True))
     variant_coverage=[dict(feedId=fid,programCount=len(items),current=any(a<=now<b for a,b,_ in items)) for fid,items in sorted(variants.items())]
-    return records,dict(sharedSchedules=shared,variantComparisons=comparisons,variantCoverage=variant_coverage,inventoryCount=len(inventory),inventory=[dict(feedId=k,**v) for k,v in sorted(inventory.items())],unmatched=missing,collisions=collisions,matchedIds=sorted(matched_ids),matched=len(matched_ids),ambiguous=ambiguous,invalid=invalid)
+    return records,dict(discovered=discovered,sharedSchedules=shared,variantComparisons=comparisons,variantCoverage=variant_coverage,inventoryCount=len(inventory),inventory=[dict(feedId=k,**v) for k,v in sorted(inventory.items())],unmatched=missing,collisions=collisions,matchedIds=sorted(matched_ids),matched=len(matched_ids),ambiguous=ambiguous,invalid=invalid)
 
 def merge(results):
     merged=collections.defaultdict(list); conflicts=0
@@ -113,14 +119,25 @@ def merge(results):
             for a,b,title in sorted(items):
                 overlaps=[p for p in merged[cid] if a<p['stopUtc'] and b>p['startUtc']]
                 if overlaps:
-                    if not any((a,b,norm(title))==(p['startUtc'],p['stopUtc'],norm(p['title'])) for p in overlaps): conflicts+=1
+                    exact=[p for p in overlaps if (a,b,norm(title))==(p['startUtc'],p['stopUtc'],norm(p['title']))]
+                    if not exact: conflicts+=1
+                    else:
+                        for p in exact:
+                            if source['id'] not in p['sources']: p['sources'].append(source['id'])
                     continue
-                merged[cid].append(dict(startUtc=a,stopUtc=b,title=title,source=source['id']))
+                merged[cid].append(dict(startUtc=a,stopUtc=b,title=title,source=source['id'],sources=[source['id']]))
     return {k:sorted(v,key=lambda p:p['startUtc']) for k,v in merged.items()},conflicts
 
+def source_document(sources):
+    lines=['# EPG sources','', 'Development registry, not a list of production integrations. Original XMLTV files are not published. Permission status is not a legal determination.','']
+    for s in sources:
+        lines.extend([f"## {s['id']}",f"- Provider: {s['provider']}",f"- Public feed: {s['url']}",f"- Website: {s['website']}",f"- Coverage: {s['coverage']}",f"- Validation: {'enabled' if s['enabled'] else 'disabled'}",f"- Production: {s['productionStatus']}",f"- Terms reference: {s['termsReference']}",f"- Permission notes: {s['permissionNotes']}",f"- Review status: {s['reviewStatus']}",'- Retrieval: manual validation only; proposed production interval six hours, subject to source terms.',''])
+    return '\n'.join(lines)
+
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('--sources',default='sources.json'); p.add_argument('--channels',default='channels.json'); p.add_argument('--out',default='report.json'); p.add_argument('--local',action='append',default=[],help='source-id=local XMLTV path'); p.add_argument('--schedule',help='optional PRIVATE local output; do not publish without permission'); p.add_argument('--now',type=int,default=int(time.time())); args=p.parse_args()
+    p=argparse.ArgumentParser(); p.add_argument('--sources',default='sources.json'); p.add_argument('--channels',default='channels.json'); p.add_argument('--out',default='report.json'); p.add_argument('--local',action='append',default=[],help='source-id=local XMLTV path'); p.add_argument('--schedule',help='optional PRIVATE local output; do not publish without permission'); p.add_argument('--document',default='EPG-SOURCES.md'); p.add_argument('--now',type=int,default=int(time.time())); args=p.parse_args()
     sources=json.loads(Path(args.sources).read_text()); channels=json.loads(Path(args.channels).read_text()); local=dict(x.split('=',1) for x in args.local); results=[]; stats=[]; t=time.monotonic()
+    Path(args.document).write_text(source_document(sources),encoding="utf-8")
     for s in sources:
         if not s.get('enabled') or (local and s['id'] not in local):
             stats.append(dict(id=s['id'],status='skipped',reason='disabled' if not s.get('enabled') else 'not selected by --local')); continue
@@ -138,7 +155,7 @@ def main():
                             f.write(chunk)
                 reviewed=json.loads(Path('mappings.json').read_text()).get(s['id'],{}) if Path('mappings.json').exists() else {}
                 if not set(reviewed.values()) <= {c['id'] for c in channels}: raise ValueError('unknown mapping target')
-                records,metrics=parse(path,channels,args.now,args.now+7*86400,reviewed); results.append((s,records)); row.update(metrics,bytes=path.stat().st_size,programs=sum(map(len,records.values())),current=sum(any(a<=args.now<b for a,b,_ in v) for v in records.values()),status='ok')
+                records,metrics=parse(path,channels,args.now,args.now+7*86400,reviewed,s); results.append((s,records)); row.update(metrics,bytes=path.stat().st_size,programs=sum(map(len,records.values())),current=sum(any(a<=args.now<b for a,b,_ in v) for v in records.values()),status='ok')
         except Exception as e: row.update(status='error',error=str(e))
         row['seconds']=round(time.monotonic()-start,2); stats.append(row)
     merged,conflicts=merge(results); current={k for k,v in merged.items() if any(p['startUtc']<=args.now<p['stopUtc'] for p in v)}; payload=json.dumps(merged,separators=(',',':')).encode(); report=dict(asOf=args.now,channels=len(channels),matchedWithPrograms=len(merged),current=len(current),missingCurrent=[c['name'] for c in channels if c['id'] not in current],conflicts=conflicts,sources=stats,outputBytes=len(payload),gzipBytes=len(gzip.compress(payload)),seconds=round(time.monotonic()-t,2),peakRSSKiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
@@ -148,6 +165,8 @@ def main():
         active={k for k,v in records.items() if any(a<=args.now<b for a,b,_ in v)}
         row=next(r for r in stats if r['id']==source['id'])
         row['additionalCurrent']=len(active-seen); seen.update(active)
+        row['discoveredCurrent']=sum(x['current'] for x in row['discovered'])
+        row['latestStopUtc']=max((b for items in records.values() for a,b,t in items),default=None)
     def category(c):
         if c['id'].startswith('local-'): return 'local'
         if c['name'].startswith(('Pluto ', 'Tubi ', 'Roku ', 'Prime ', 'Peacock ', 'Paramount+ ', 'ESPN+ ')): return 'streaming'
@@ -160,7 +179,7 @@ def main():
     report['duplicateDisplayNames']=[dict(name=name,ids=ids) for name,ids in sorted(collections.defaultdict(list, {name:[c['id'] for c in channels if c['name']==name] for name in {c['name'] for c in channels}}).items()) if len(ids)>1]
     report['missingCurrentIds']=[c['id'] for c in channels if c['id'] not in current]
     if not results: report['error']='No source processed successfully; inspect source statuses.'
-    Path(args.out).write_text(json.dumps(report,indent=2)); print(json.dumps({**report,"sources":[{k:v for k,v in r.items() if k not in ("inventory","unmatched","matchedIds","variantComparisons","variantCoverage")} for r in stats]},indent=2))
+    Path(args.out).write_text(json.dumps(report,indent=2)); print(json.dumps({**report,"sources":[{k:v for k,v in r.items() if k not in ("inventory","unmatched","matchedIds","variantComparisons","variantCoverage","discovered")} for r in stats]},indent=2))
     if args.schedule and merged: Path(args.schedule).write_bytes(payload)
     return 0 if merged else 1
 if __name__=='__main__': raise SystemExit(main())
