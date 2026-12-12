@@ -52,4 +52,14 @@ class Tests(unittest.TestCase):
     records={'x':{(now,now+3600,'A')}}
     out,c=merge([({'id':'a','priority':2},records),({'id':'b','priority':1},records)])
     self.assertEqual(out['x'][0]['sources'],['a','b']); self.assertEqual(c,0)
+ def test_conflict_analysis(self):
+    d={}
+    a={'id':'a','priority':2}; b={'id':'b','priority':1}
+    out,c=merge([(a,{'x':{(0,10,'Private A'),(10,20,'Private B'),(20,30,'Private C'),(30,40,'Private D')}}),(b,{'x':{(0,10,'PRIVATE A'),(10,19,'Private B'),(20,30,'Other'),(31,39,'Other')}})],d,15)
+    self.assertEqual(c,3)
+    self.assertEqual(d['counts'],{'identical_records':1,'same_title_different_interval':1,'different_title_same_interval':1,'different_title_overlapping_interval':1})
+    self.assertEqual(d['affectedChannels'],['x'])
+    self.assertEqual(sum(x['current'] for x in d['details']),1)
+    self.assertNotIn('Private',str(d))
+    self.assertEqual(out['x'][0]['sources'],['a','b'])
 if __name__=='__main__': unittest.main()

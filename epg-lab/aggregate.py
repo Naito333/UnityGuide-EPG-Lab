@@ -112,20 +112,37 @@ def parse(path, channels, now, end, reviewed=None, source=None):
     variant_coverage=[dict(feedId=fid,programCount=len(items),current=any(a<=now<b for a,b,_ in items)) for fid,items in sorted(variants.items())]
     return records,dict(discovered=discovered,sharedSchedules=shared,variantComparisons=comparisons,variantCoverage=variant_coverage,inventoryCount=len(inventory),inventory=[dict(feedId=k,**v) for k,v in sorted(inventory.items())],unmatched=missing,collisions=collisions,matchedIds=sorted(matched_ids),matched=len(matched_ids),ambiguous=ambiguous,invalid=invalid)
 
-def merge(results):
+def merge(results, diagnostics=None, now=None):
     merged=collections.defaultdict(list); conflicts=0
+    counts=collections.Counter(); details=[]; affected=set(); pairs=collections.Counter()
+    def record(p):
+        return {k:p[k] for k in ("startUtc","stopUtc","sources")}
     for source,records in sorted(results,key=lambda x:(-x[0]['priority'],x[0]['id'])):
         for cid,items in records.items():
             for a,b,title in sorted(items):
                 overlaps=[p for p in merged[cid] if a<p['stopUtc'] and b>p['startUtc']]
                 if overlaps:
                     exact=[p for p in overlaps if (a,b,norm(title))==(p['startUtc'],p['stopUtc'],norm(p['title']))]
-                    if not exact: conflicts+=1
+                    if not exact:
+                        conflicts+=1; affected.add(cid)
+                        kinds=[]; competing=[]
+                        for p in overlaps:
+                            same=norm(title)==norm(p['title'])
+                            kind=('same_title_different_interval' if same else 'different_title_same_interval' if (a,b)==(p['startUtc'],p['stopUtc']) else 'different_title_overlapping_interval')
+                            kinds.append(kind)
+                            competing.append(dict(**record(p),classification=kind))
+                            for other in p['sources']: pairs[tuple(sorted((source['id'],other)))]+=1
+                        kind=kinds[0] if len(set(kinds))==1 else 'mixed_overlap'
+                        counts[kind]+=1
+                        details.append(dict(channelId=cid,classification=kind,incoming=dict(startUtc=a,stopUtc=b,sources=[source['id']]),competing=competing,current=now is not None and a<=now<b,decision='priority_retained_unverified'))
                     else:
+                        counts["identical_records"]+=1
                         for p in exact:
                             if source['id'] not in p['sources']: p['sources'].append(source['id'])
                     continue
                 merged[cid].append(dict(startUtc=a,stopUtc=b,title=title,source=source['id'],sources=[source['id']]))
+    if diagnostics is not None:
+        diagnostics.update(counts=dict(counts),affectedChannels=sorted(affected),sourcePairs=[dict(sources=list(k),overlaps=v) for k,v in sorted(pairs.items())],details=details,unresolved=conflicts)
     return {k:sorted(v,key=lambda p:p['startUtc']) for k,v in merged.items()},conflicts
 
 def source_document(sources):
@@ -158,7 +175,8 @@ def main():
                 records,metrics=parse(path,channels,args.now,args.now+7*86400,reviewed,s); results.append((s,records)); row.update(metrics,bytes=path.stat().st_size,programs=sum(map(len,records.values())),current=sum(any(a<=args.now<b for a,b,_ in v) for v in records.values()),status='ok')
         except Exception as e: row.update(status='error',error=str(e))
         row['seconds']=round(time.monotonic()-start,2); stats.append(row)
-    merged,conflicts=merge(results); current={k for k,v in merged.items() if any(p['startUtc']<=args.now<p['stopUtc'] for p in v)}; payload=json.dumps(merged,separators=(',',':')).encode(); report=dict(asOf=args.now,channels=len(channels),matchedWithPrograms=len(merged),current=len(current),missingCurrent=[c['name'] for c in channels if c['id'] not in current],conflicts=conflicts,sources=stats,outputBytes=len(payload),gzipBytes=len(gzip.compress(payload)),seconds=round(time.monotonic()-t,2),peakRSSKiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+    diagnostics={}; merged,conflicts=merge(results,diagnostics,args.now); current={k for k,v in merged.items() if any(p['startUtc']<=args.now<p['stopUtc'] for p in v)}; payload=json.dumps(merged,separators=(',',':')).encode(); report=dict(asOf=args.now,channels=len(channels),matchedWithPrograms=len(merged),current=len(current),missingCurrent=[c['name'] for c in channels if c['id'] not in current],conflicts=conflicts,sources=stats,outputBytes=len(payload),gzipBytes=len(gzip.compress(payload)),seconds=round(time.monotonic()-t,2),peakRSSKiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+    report["conflictAnalysis"]=diagnostics
     # Compare source coverage in priority order, without counting duplicates twice.
     seen=set()
     for source,records in sorted(results,key=lambda x:(-x[0]['priority'],x[0]['id'])):
@@ -179,7 +197,7 @@ def main():
     report['duplicateDisplayNames']=[dict(name=name,ids=ids) for name,ids in sorted(collections.defaultdict(list, {name:[c['id'] for c in channels if c['name']==name] for name in {c['name'] for c in channels}}).items()) if len(ids)>1]
     report['missingCurrentIds']=[c['id'] for c in channels if c['id'] not in current]
     if not results: report['error']='No source processed successfully; inspect source statuses.'
-    Path(args.out).write_text(json.dumps(report,indent=2)); print(json.dumps({**report,"sources":[{k:v for k,v in r.items() if k not in ("inventory","unmatched","matchedIds","variantComparisons","variantCoverage","discovered")} for r in stats]},indent=2))
+    Path(args.out).write_text(json.dumps(report,indent=2)); print(json.dumps({**report,"conflictAnalysis":{k:v for k,v in diagnostics.items() if k!="details"},"sources":[{k:v for k,v in r.items() if k not in ("inventory","unmatched","matchedIds","variantComparisons","variantCoverage","discovered")} for r in stats]},indent=2))
     if args.schedule and merged: Path(args.schedule).write_bytes(payload)
     return 0 if merged else 1
 if __name__=='__main__': raise SystemExit(main())
