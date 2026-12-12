@@ -5,11 +5,25 @@ UTC=dt.timezone.utc
 def norm(s): return re.sub(r'\s+', ' ', s.strip()).casefold()
 def stamp(s):
     return int(dt.datetime.strptime(s.strip(), '%Y%m%d%H%M%S %z').timestamp())
+def attributes(names):
+    text=' '.join(names)
+    quality=set(re.findall(r'(?<![a-z0-9])(?:SD|HD|FHD|UHD|4K|720P|1080P|2160P)(?![a-z0-9])',text.upper()))
+    region=set(re.findall(r'\b(?:East|West|Eastern|Pacific)\b',text,re.I))
+    return dict(resolutions=sorted(quality),feedLabels=sorted(x.casefold() for x in region))
+
+def compare_schedules(a,b):
+    # Exact interval/title equality only, within the observed shared time window.
+    if not a or not b: return dict(status='insufficient_data',compared=0)
+    start=max(min(x[0] for x in a),min(x[0] for x in b)); stop=min(max(x[1] for x in a),max(x[1] for x in b))
+    aa={(x,y,norm(t)) for x,y,t in a if x>=start and y<=stop}; bb={(x,y,norm(t)) for x,y,t in b if x>=start and y<=stop}
+    n=len(aa|bb); same=len(aa&bb)
+    return dict(status=('observed_equivalent' if n>=3 and aa==bb else 'different' if n>=3 else 'insufficient_data'),compared=n,identical=same,windowStart=start,windowStop=stop)
+
 def parse(path, channels, now, end):
     aliases=collections.defaultdict(set)
     for c in channels:
         for a in c['aliases']: aliases[norm(a)].add(c['id'])
-    inventory={}; mapping={}; records=collections.defaultdict(set); ambiguous=0; invalid=0
+    inventory={}; mapping={}; variants=collections.defaultdict(set); records=collections.defaultdict(set); ambiguous=0; invalid=0
     with open(path,'rb') as raw:
         stream=gzip.GzipFile(fileobj=raw) if raw.read(2)==b'\x1f\x8b' else raw
         raw.seek(0)
@@ -27,17 +41,19 @@ def parse(path, channels, now, end):
                 ids=set()
                 names=[e.get('id','')]+[x.text or '' for x in e.findall('display-name')]
                 for name in names: ids.update(aliases.get(norm(name),set()))
-                inventory[e.get('id','')]=dict(names=names[1:],matches=sorted(ids))
+                inventory[e.get('id','')]=dict(names=names[1:],matches=sorted(ids),**attributes(names))
                 if len(ids)==1: mapping[e.get('id')]=next(iter(ids))
                 elif len(ids)>1: ambiguous+=1
                 root.remove(e)
             elif e.tag=='programme':
-                cid=mapping.get(e.get('channel'))
-                if cid:
+                fid=e.get('channel'); cid=mapping.get(fid)
+                if fid in inventory:
                     try:
                         a,b=stamp(e.attrib['start']),stamp(e.attrib['stop']); title=(e.findtext('title') or '').strip()
                         if not title or not 0<b-a<=86400: raise ValueError('invalid interval')
-                        if a<end and b>now: records[cid].add((a,b,title))
+                        if a<end and b>now:
+                            variants[fid].add((a,b,title))
+                            if cid: records[cid].add((a,b,title))
                     except (ValueError,KeyError): invalid+=1
                 root.remove(e)
     # Multiple upstream channel IDs for one target may represent different feeds.
@@ -66,7 +82,18 @@ def parse(path, channels, now, end):
             if len(key)>=4:
                 for close in difflib.get_close_matches(key,index.keys(),n=4,cutoff=.85): candidates.update(index[close])
         missing.append(dict(id=c['id'],name=c['name'],candidates=[dict(feedId=fid,names=inventory[fid]['names']) for fid in sorted(candidates)[:8]]))
-    return records,dict(inventoryCount=len(inventory),inventory=[dict(feedId=k,**v) for k,v in sorted(inventory.items())],unmatched=missing,collisions=collisions,matchedIds=sorted(matched_ids),matched=len(matched_ids),ambiguous=ambiguous,invalid=invalid)
+    comparisons=[]
+    for c in channels:
+        exact={fid for fid,target in mapping.items() if target==c['id']}
+        related=set(exact)
+        for alias in c['aliases']: related.update(index.get(diagnostic_key(alias),[]))
+        if len(related)<2: continue
+        # Candidate comparisons are diagnostic only; never merge variant identities.
+        from itertools import combinations
+        pairs=list(combinations(sorted(related)[:12],2))
+        comparisons.append(dict(id=c['id'],candidateCount=len(related),truncated=len(related)>12,pairs=[dict(left=a,right=b,**compare_schedules(variants[a],variants[b])) for a,b in pairs]))
+    variant_coverage=[dict(feedId=fid,programCount=len(items),current=any(a<=now<b for a,b,_ in items)) for fid,items in sorted(variants.items())]
+    return records,dict(variantComparisons=comparisons,variantCoverage=variant_coverage,inventoryCount=len(inventory),inventory=[dict(feedId=k,**v) for k,v in sorted(inventory.items())],unmatched=missing,collisions=collisions,matchedIds=sorted(matched_ids),matched=len(matched_ids),ambiguous=ambiguous,invalid=invalid)
 
 def merge(results):
     merged=collections.defaultdict(list); conflicts=0
@@ -117,9 +144,10 @@ def main():
     for c in channels:
         row=report['categories'].setdefault(category(c),dict(total=0,current=0,withPrograms=0))
         row['total']+=1; row['current']+=c['id'] in current; row['withPrograms']+=c['id'] in merged
+    report['duplicateDisplayNames']=[dict(name=name,ids=ids) for name,ids in sorted(collections.defaultdict(list, {name:[c['id'] for c in channels if c['name']==name] for name in {c['name'] for c in channels}}).items()) if len(ids)>1]
     report['missingCurrentIds']=[c['id'] for c in channels if c['id'] not in current]
     if not results: report['error']='No source processed successfully; inspect source statuses.'
-    Path(args.out).write_text(json.dumps(report,indent=2)); print(json.dumps({**report,"sources":[{k:v for k,v in r.items() if k not in ("inventory","unmatched","matchedIds")} for r in stats]},indent=2))
+    Path(args.out).write_text(json.dumps(report,indent=2)); print(json.dumps({**report,"sources":[{k:v for k,v in r.items() if k not in ("inventory","unmatched","matchedIds","variantComparisons","variantCoverage")} for r in stats]},indent=2))
     if args.schedule and merged: Path(args.schedule).write_bytes(payload)
     return 0 if merged else 1
 if __name__=='__main__': raise SystemExit(main())

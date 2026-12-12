@@ -1,6 +1,6 @@
 import unittest,tempfile,gzip
 from pathlib import Path
-from aggregate import parse,merge,stamp
+from aggregate import parse,merge,stamp,attributes,compare_schedules
 class Tests(unittest.TestCase):
  def test_parse_merge(self):
     now=stamp('20261212020000 +0000'); xml='''<tv><channel id="x"><display-name>KUTV-DT</display-name></channel><channel id="y"><display-name>CBS</display-name></channel><programme channel="x" start="20261211190000 -0700" stop="20261211200000 -0700"><title>Example A</title></programme><programme channel="y" start="20261211190000 -0700" stop="20261211200000 -0700"><title>Wrong station</title></programme></tv>'''
@@ -21,4 +21,25 @@ class Tests(unittest.TestCase):
       p=Path(d)/'feed.xml'; p.write_text('<tv><channel id="a"><display-name>CNN</display-name></channel><channel id="b"><display-name>CNN</display-name></channel></tv>')
       r,m=parse(p,[{'id':'cnn','name':'CNN','aliases':['CNN']}],now,now+86400)
     self.assertFalse(r); self.assertEqual(m['collisions'],['cnn']); self.assertEqual(m['matched'],0)
+ def test_variant_attributes(self):
+    self.assertEqual(attributes(['CNN HD'])['resolutions'],['HD'])
+    self.assertEqual(attributes(['CNN'])['resolutions'],[])
+    self.assertEqual(attributes(['HBO West UHD'])['feedLabels'],['west'])
+ def test_schedule_comparison(self):
+    a={(0,10,'A'),(10,20,'B'),(20,30,'C')}
+    self.assertEqual(compare_schedules(a,a)['status'],'observed_equivalent')
+    self.assertEqual(compare_schedules(a,{(0,10,'X'),(10,20,'B'),(20,30,'C')})['status'],'different')
+    self.assertEqual(compare_schedules({(0,10,'A')},{(0,10,'A')})['status'],'insufficient_data')
+ def test_variant_preservation(self):
+    now=stamp('20261212020000 +0000')
+    xml='<tv><channel id="sd"><display-name>CNN</display-name></channel><channel id="hd"><display-name>CNN</display-name><display-name>CNN HD</display-name></channel>'
+    for fid in ['sd','hd']:
+      for hour in range(2,5):
+        xml+=f'<programme channel="{fid}" start="20261212{hour:02}0000 +0000" stop="20261212{hour+1:02}0000 +0000"><title>Example {hour}</title></programme>'
+    with tempfile.TemporaryDirectory() as d:
+      p=Path(d)/'feed.xml'; p.write_text(xml+'</tv>')
+      r,m=parse(p,[{'id':'cnn','name':'CNN','aliases':['CNN']}],now,now+86400)
+    self.assertFalse(r)
+    self.assertEqual(len(m['variantCoverage']),2)
+    self.assertEqual(m['variantComparisons'][0]['pairs'][0]['status'],'observed_equivalent')
 if __name__=='__main__': unittest.main()
