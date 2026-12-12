@@ -19,11 +19,29 @@ def compare_schedules(a,b):
     n=len(aa|bb); same=len(aa&bb)
     return dict(status=('observed_equivalent' if n>=3 and aa==bb else 'different' if n>=3 else 'insufficient_data'),compared=n,identical=same,windowStart=start,windowStop=stop)
 
+# Provider identity is not inferred from a shared programme or generic alias.
+PLATFORMS={'pluto':'pluto','plutotv':'pluto','plex':'plex','samsungtvplus':'samsung','tubi':'tubi','roku':'roku','prime':'prime','peacock':'peacock','paramount+':'paramount+','espn+':'espn+'}
+SOURCE_PLATFORMS={'mjh-plutotv':'pluto','mjh-plex':'plex','mjh-samsungtvplus':'samsung','starlite-tv':'starlite'}
+def platform_key(value):
+    return PLATFORMS.get(re.sub(r'[^a-z0-9+]','',norm(value)))
+def feed_platform(source,fid,names):
+    found=set()
+    if source.get('id') in SOURCE_PLATFORMS: found.add(SOURCE_PLATFORMS[source['id']])
+    suffix=platform_key(fid.rsplit('.',1)[-1]) if '.' in fid else None
+    if suffix: found.add(suffix)
+    for name in names:
+        m=re.search(r'\(([^()]*)\)\s*$',name)
+        if m and platform_key(m[1]): found.add(platform_key(m[1]))
+    if len(found)>1: return 'ambiguous'
+    return next(iter(found), 'unknown-fast' if source.get('id')=='epgtalk-free' else None)
+def target_platform(channel):
+    return PLATFORMS.get(norm(channel.get('name','')).split(' ')[0])
+
 def parse(path, channels, now, end, reviewed=None, source=None):
     reviewed=reviewed or {}
     source=source or {}
     reviewed_targets=set(reviewed.values())
-    shared=[]
+    shared=[]; blocked=[]; targets={c["id"]:c for c in channels}
     aliases=collections.defaultdict(set)
     for c in channels:
         for a in c['aliases']: aliases[norm(a)].add(c['id'])
@@ -45,8 +63,16 @@ def parse(path, channels, now, end, reviewed=None, source=None):
                 ids=set()
                 names=[e.get('id','')]+[x.text or '' for x in e.findall('display-name')]
                 for name in names: ids.update(aliases.get(norm(name),set()))
-                inventory[e.get('id','')]=dict(names=names[1:],matches=sorted(ids),**attributes(names))
-                if e.get('id') in reviewed: ids={reviewed[e.get('id')]}
+                fid=e.get('id',''); platform=feed_platform(source,fid,names[1:])
+                inventory[fid]=dict(names=names[1:],matches=sorted(ids),platform=platform,**attributes(names))
+                if fid in reviewed: ids={reviewed[fid]}
+                # A provider-qualified target requires a matching provider and an exact
+                # qualified alias. Generic FAST names remain discovery candidates.
+                allowed={cid for cid in ids if platform not in ('ambiguous','unknown-fast') and target_platform(targets[cid])==platform}
+                if source.get('id')=='epgtalk-local':
+                    allowed={cid for cid in allowed if cid.startswith('local-')}
+                if ids-allowed: blocked.append(dict(feedId=fid,platform=platform,targetIds=sorted(ids-allowed)))
+                ids=allowed
                 if len(ids)==1: mapping[e.get('id')]=next(iter(ids))
                 elif len(ids)>1: ambiguous+=1
                 root.remove(e)
@@ -106,11 +132,11 @@ def parse(path, channels, now, end, reviewed=None, source=None):
         comparisons.append(dict(id=c['id'],candidateCount=len(related),truncated=len(related)>12,pairs=[dict(left=a,right=b,**compare_schedules(variants[a],variants[b])) for a,b in pairs]))
     discovered=[]
     for fid, info in sorted(inventory.items()):
-        if fid in mapping or info["matches"]: continue
+        if fid in mapping: continue
         items=variants[fid]
-        discovered.append(dict(id="discovered-"+hashlib.sha256((source.get("id", "")+"\0"+fid).encode()).hexdigest()[:24],feedId=fid,names=info["names"],resolutions=info["resolutions"],feedLabels=info["feedLabels"],country=source.get("country","US"),provider=source.get("provider"),programCount=len(items),current=any(a<=now<b for a,b,_ in items),reviewRequired=True))
+        discovered.append(dict(id="discovered-"+hashlib.sha256((source.get("id", "")+"\0"+fid).encode()).hexdigest()[:24],feedId=fid,names=info["names"],resolutions=info["resolutions"],feedLabels=info["feedLabels"],country=source.get("country","US"),provider=source.get("provider"),distributionPlatform=info["platform"],candidateTargetIds=info["matches"],programCount=len(items),current=any(a<=now<b for a,b,_ in items),reviewRequired=True))
     variant_coverage=[dict(feedId=fid,programCount=len(items),current=any(a<=now<b for a,b,_ in items)) for fid,items in sorted(variants.items())]
-    return records,dict(discovered=discovered,sharedSchedules=shared,variantComparisons=comparisons,variantCoverage=variant_coverage,inventoryCount=len(inventory),inventory=[dict(feedId=k,**v) for k,v in sorted(inventory.items())],unmatched=missing,collisions=collisions,matchedIds=sorted(matched_ids),matched=len(matched_ids),ambiguous=ambiguous,invalid=invalid)
+    return records,dict(blockedAssociations=blocked,discovered=discovered,sharedSchedules=shared,variantComparisons=comparisons,variantCoverage=variant_coverage,inventoryCount=len(inventory),inventory=[dict(feedId=k,**v) for k,v in sorted(inventory.items())],unmatched=missing,collisions=collisions,matchedIds=sorted(matched_ids),matched=len(matched_ids),ambiguous=ambiguous,invalid=invalid)
 
 def merge(results, diagnostics=None, now=None):
     merged=collections.defaultdict(list); conflicts=0
@@ -177,6 +203,7 @@ def main():
         row['seconds']=round(time.monotonic()-start,2); stats.append(row)
     diagnostics={}; merged,conflicts=merge(results,diagnostics,args.now); current={k for k,v in merged.items() if any(p['startUtc']<=args.now<p['stopUtc'] for p in v)}; payload=json.dumps(merged,separators=(',',':')).encode(); report=dict(asOf=args.now,channels=len(channels),matchedWithPrograms=len(merged),current=len(current),missingCurrent=[c['name'] for c in channels if c['id'] not in current],conflicts=conflicts,sources=stats,outputBytes=len(payload),gzipBytes=len(gzip.compress(payload)),seconds=round(time.monotonic()-t,2),peakRSSKiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
     report["conflictAnalysis"]=diagnostics
+    report['identityReview']={'blockedAssociations':sum(len(r.get('blockedAssociations',[])) for r in stats),'candidateFeedsWithCurrent':sum(sum(x['current'] for x in r.get('discovered',[])) for r in stats),'candidateFeedsAreNotVerifiedChannels':True}
     # Compare source coverage in priority order, without counting duplicates twice.
     seen=set()
     for source,records in sorted(results,key=lambda x:(-x[0]['priority'],x[0]['id'])):

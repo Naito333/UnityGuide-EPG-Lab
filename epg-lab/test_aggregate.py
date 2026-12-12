@@ -62,4 +62,20 @@ class Tests(unittest.TestCase):
     self.assertEqual(sum(x['current'] for x in d['details']),1)
     self.assertNotIn('Private',str(d))
     self.assertEqual(out['x'][0]['sources'],['a','b'])
+ def test_provider_boundaries(self):
+    now=stamp('20261212020000 +0000')
+    channels=[{'id':'local-SLC-4','name':'KSTU','aliases':['KSTU-DT']},{'id':'syfy','name':'Syfy','aliases':['Syfy']},{'id':'pluto','name':'Pluto Sci-Fi','aliases':['Pluto Sci-Fi']}]
+    xml='<tv><channel id="31207.Plex"><display-name>Fox Entertainment (Plex)</display-name><display-name>KSTU-DT</display-name></channel><channel id="1.PlutoTV"><display-name>Syfy</display-name></channel><channel id="2.PlutoTV"><display-name>Pluto Sci-Fi</display-name></channel>'
+    for fid in ['31207.Plex','1.PlutoTV','2.PlutoTV']:
+      xml+=f'<programme channel="{fid}" start="20261212020000 +0000" stop="20261212030000 +0000"><title>Same movie</title></programme>'
+    with tempfile.TemporaryDirectory() as d:
+      p=Path(d)/'feed.xml'; p.write_text(xml+'</tv>')
+      r,m=parse(p,channels,now,now+86400,source={'id':'epgtalk-free'})
+    self.assertEqual(set(r),{'pluto'}); self.assertEqual(len(m['blockedAssociations']),2)
+    self.assertEqual(len(m['discovered']),2); self.assertTrue(all(x['current'] for x in m['discovered']))
+ def test_local_subchannel_not_national(self):
+    with tempfile.TemporaryDirectory() as d:
+      p=Path(d)/'feed.xml'; p.write_text('<tv><channel id="x"><display-name>BUZZR</display-name></channel></tv>')
+      r,m=parse(p,[{'id':'nat-62','name':'Buzzr','aliases':['Buzzr']}],0,100,source={'id':'epgtalk-local'})
+    self.assertEqual(m['matched'],0); self.assertEqual(len(m['blockedAssociations']),1)
 if __name__=='__main__': unittest.main()
