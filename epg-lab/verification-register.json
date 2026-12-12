@@ -8,9 +8,9 @@
         "source:epgtalk-us",
         "source:us-epg-ut"
       ],
-      "occurrences": 21,
+      "occurrences": 42,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -25,9 +25,9 @@
         "source:epgtalk-us",
         "source:us-epg-ut"
       ],
-      "occurrences": 17,
+      "occurrences": 34,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -41,9 +41,9 @@
       "feeds": [
         "e2e6a6cd7a8060da140a1fe2"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -57,9 +57,9 @@
       "feeds": [
         "cc1798aa8805e032afb53cf8"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -73,9 +73,9 @@
       "feeds": [
         "17d26ef3895b0490cfc059f9"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -89,9 +89,9 @@
       "feeds": [
         "ad4703aafa22c0ff2d96bc17"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -106,9 +106,9 @@
         "source:epgtalk-us",
         "source:us-epg-ut"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -122,9 +122,9 @@
       "feeds": [
         "57a3d41f7831a87eb18ed4dd"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -138,9 +138,9 @@
       "feeds": [
         "efb3f1a89131243ca90155da"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -154,9 +154,9 @@
       "feeds": [
         "f8ee162f4ddc447f4dd0ec15"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -170,9 +170,9 @@
       "feeds": [
         "d6db84678c0b76b9281d4072"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -186,9 +186,9 @@
       "feeds": [
         "87d213b5c7170f464da6b4a6"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -202,9 +202,9 @@
       "feeds": [
         "b8654ff39a18f01b9dbb3293"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -218,9 +218,9 @@
       "feeds": [
         "2c5cbfc9c84d3a65a99bc4a8"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -234,9 +234,9 @@
       "feeds": [
         "118b41f053e4adb8e61ba0f8"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -250,9 +250,9 @@
       "feeds": [
         "58d980f124f6dd04bcdd041e"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -266,9 +266,9 @@
       "feeds": [
         "3fafcfcb578bc2d140333f40"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -282,9 +282,9 @@
       "feeds": [
         "230ba3f74acaef5aedc9084a"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -298,9 +298,9 @@
       "feeds": [
         "771b8fda4e9e4232168bfca8"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -314,9 +314,9 @@
       "feeds": [
         "f47dffb3bf38fb4199b459b7"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -330,9 +330,9 @@
       "feeds": [
         "045c2008718683973a77a4c2"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -346,9 +346,9 @@
       "feeds": [
         "19c24d0e308930f7e27b977b"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -362,9 +362,9 @@
       "feeds": [
         "9be481b2e6dead51df5e014a"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -378,9 +378,9 @@
       "feeds": [
         "eb85af7f26d8d0403141b358"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -394,9 +394,9 @@
       "feeds": [
         "750fa48131133d0ed13d6595"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -410,9 +410,9 @@
       "feeds": [
         "df9dff6061c1b215c7a8495a"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -426,9 +426,9 @@
       "feeds": [
         "7b7b3294759cd747ccd18c06"
       ],
-      "occurrences": 1,
+      "occurrences": 2,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053076,
+      "lastDetected": 1797053802,
       "status": "Pending",
       "notes": "",
       "resolution": "",
