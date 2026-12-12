@@ -1,0 +1,2030 @@
+[
+  {
+    "id": "local-SLC-0",
+    "name": "KUTV",
+    "aliases": [
+      "KUTV",
+      "KUTV-DT",
+      "KUTVDT"
+    ]
+  },
+  {
+    "id": "local-SLC-1",
+    "name": "KTVX",
+    "aliases": [
+      "KTVX",
+      "KTVX-DT",
+      "KTVXDT"
+    ]
+  },
+  {
+    "id": "local-SLC-2",
+    "name": "KSL",
+    "aliases": [
+      "KSL",
+      "KSL-DT",
+      "KSLDT"
+    ]
+  },
+  {
+    "id": "local-SLC-3",
+    "name": "KUED",
+    "aliases": [
+      "KUED",
+      "KUED-DT",
+      "KUEDDT"
+    ]
+  },
+  {
+    "id": "local-SLC-4",
+    "name": "KSTU",
+    "aliases": [
+      "KSTU",
+      "KSTU-DT",
+      "KSTUDT"
+    ]
+  },
+  {
+    "id": "local-SLC-5",
+    "name": "KUCW",
+    "aliases": [
+      "KUCW",
+      "KUCW-DT",
+      "KUCWDT"
+    ]
+  },
+  {
+    "id": "nat-0",
+    "name": "ESPN",
+    "aliases": [
+      "ESPN"
+    ]
+  },
+  {
+    "id": "nat-1",
+    "name": "ESPN2",
+    "aliases": [
+      "ESPN2"
+    ]
+  },
+  {
+    "id": "nat-2",
+    "name": "ESPNU",
+    "aliases": [
+      "ESPNU"
+    ]
+  },
+  {
+    "id": "nat-3",
+    "name": "ESPNews",
+    "aliases": [
+      "ESPNews"
+    ]
+  },
+  {
+    "id": "nat-4",
+    "name": "ESPN+ Live",
+    "aliases": [
+      "ESPN+ Live"
+    ]
+  },
+  {
+    "id": "nat-5",
+    "name": "FS1",
+    "aliases": [
+      "FS1"
+    ]
+  },
+  {
+    "id": "nat-6",
+    "name": "FS2",
+    "aliases": [
+      "FS2"
+    ]
+  },
+  {
+    "id": "nat-7",
+    "name": "TNT",
+    "aliases": [
+      "TNT"
+    ]
+  },
+  {
+    "id": "nat-8",
+    "name": "TBS",
+    "aliases": [
+      "TBS"
+    ]
+  },
+  {
+    "id": "nat-9",
+    "name": "truTV",
+    "aliases": [
+      "truTV"
+    ]
+  },
+  {
+    "id": "nat-10",
+    "name": "NFL Network",
+    "aliases": [
+      "NFL Network"
+    ]
+  },
+  {
+    "id": "nat-11",
+    "name": "NBA TV",
+    "aliases": [
+      "NBA TV"
+    ]
+  },
+  {
+    "id": "nat-12",
+    "name": "MLB Network",
+    "aliases": [
+      "MLB Network"
+    ]
+  },
+  {
+    "id": "nat-13",
+    "name": "CBS Sports Network",
+    "aliases": [
+      "CBS Sports Network"
+    ]
+  },
+  {
+    "id": "nat-14",
+    "name": "NBC Sports Network",
+    "aliases": [
+      "NBC Sports Network"
+    ]
+  },
+  {
+    "id": "nat-15",
+    "name": "Golf Channel",
+    "aliases": [
+      "Golf Channel"
+    ]
+  },
+  {
+    "id": "nat-16",
+    "name": "Big Ten Network",
+    "aliases": [
+      "Big Ten Network"
+    ]
+  },
+  {
+    "id": "nat-17",
+    "name": "SEC Network",
+    "aliases": [
+      "SEC Network"
+    ]
+  },
+  {
+    "id": "nat-18",
+    "name": "ACC Network",
+    "aliases": [
+      "ACC Network"
+    ]
+  },
+  {
+    "id": "nat-19",
+    "name": "MotorTrend",
+    "aliases": [
+      "MotorTrend"
+    ]
+  },
+  {
+    "id": "nat-20",
+    "name": "Tennis Channel",
+    "aliases": [
+      "Tennis Channel"
+    ]
+  },
+  {
+    "id": "nat-21",
+    "name": "Peacock Sports Live",
+    "aliases": [
+      "Peacock Sports Live"
+    ]
+  },
+  {
+    "id": "nat-22",
+    "name": "Paramount+ Golazo",
+    "aliases": [
+      "Paramount+ Golazo"
+    ]
+  },
+  {
+    "id": "nat-23",
+    "name": "Prime Live Sports",
+    "aliases": [
+      "Prime Live Sports"
+    ]
+  },
+  {
+    "id": "nat-24",
+    "name": "HBO East",
+    "aliases": [
+      "HBO East"
+    ]
+  },
+  {
+    "id": "nat-25",
+    "name": "STARZ East",
+    "aliases": [
+      "STARZ East"
+    ]
+  },
+  {
+    "id": "nat-26",
+    "name": "MGM+ East",
+    "aliases": [
+      "MGM+ East"
+    ]
+  },
+  {
+    "id": "nat-27",
+    "name": "FX",
+    "aliases": [
+      "FX"
+    ]
+  },
+  {
+    "id": "nat-28",
+    "name": "FXX",
+    "aliases": [
+      "FXX"
+    ]
+  },
+  {
+    "id": "nat-29",
+    "name": "FXM",
+    "aliases": [
+      "FXM"
+    ]
+  },
+  {
+    "id": "nat-30",
+    "name": "AMC",
+    "aliases": [
+      "AMC"
+    ]
+  },
+  {
+    "id": "nat-31",
+    "name": "Syfy",
+    "aliases": [
+      "Syfy"
+    ]
+  },
+  {
+    "id": "nat-32",
+    "name": "USA Network",
+    "aliases": [
+      "USA Network"
+    ]
+  },
+  {
+    "id": "nat-33",
+    "name": "Comedy Central",
+    "aliases": [
+      "Comedy Central"
+    ]
+  },
+  {
+    "id": "nat-34",
+    "name": "Paramount Network",
+    "aliases": [
+      "Paramount Network"
+    ]
+  },
+  {
+    "id": "nat-35",
+    "name": "Bravo",
+    "aliases": [
+      "Bravo"
+    ]
+  },
+  {
+    "id": "nat-36",
+    "name": "E!",
+    "aliases": [
+      "E!"
+    ]
+  },
+  {
+    "id": "nat-37",
+    "name": "Freeform",
+    "aliases": [
+      "Freeform"
+    ]
+  },
+  {
+    "id": "nat-38",
+    "name": "Turner Classic Movies",
+    "aliases": [
+      "Turner Classic Movies"
+    ]
+  },
+  {
+    "id": "nat-39",
+    "name": "IFC",
+    "aliases": [
+      "IFC"
+    ]
+  },
+  {
+    "id": "nat-40",
+    "name": "SundanceTV",
+    "aliases": [
+      "SundanceTV"
+    ]
+  },
+  {
+    "id": "nat-41",
+    "name": "BBC America",
+    "aliases": [
+      "BBC America"
+    ]
+  },
+  {
+    "id": "nat-42",
+    "name": "Hallmark Channel",
+    "aliases": [
+      "Hallmark Channel"
+    ]
+  },
+  {
+    "id": "nat-43",
+    "name": "Hallmark Mystery",
+    "aliases": [
+      "Hallmark Mystery"
+    ]
+  },
+  {
+    "id": "nat-44",
+    "name": "Hallmark Family",
+    "aliases": [
+      "Hallmark Family"
+    ]
+  },
+  {
+    "id": "nat-45",
+    "name": "Lifetime",
+    "aliases": [
+      "Lifetime"
+    ]
+  },
+  {
+    "id": "nat-46",
+    "name": "LMN",
+    "aliases": [
+      "LMN"
+    ]
+  },
+  {
+    "id": "nat-47",
+    "name": "WE tv",
+    "aliases": [
+      "WE tv"
+    ]
+  },
+  {
+    "id": "nat-48",
+    "name": "Oxygen True Crime",
+    "aliases": [
+      "Oxygen True Crime"
+    ]
+  },
+  {
+    "id": "nat-49",
+    "name": "Investigation Discovery",
+    "aliases": [
+      "Investigation Discovery"
+    ]
+  },
+  {
+    "id": "nat-50",
+    "name": "HLN",
+    "aliases": [
+      "HLN"
+    ]
+  },
+  {
+    "id": "nat-51",
+    "name": "OWN",
+    "aliases": [
+      "OWN"
+    ]
+  },
+  {
+    "id": "nat-52",
+    "name": "BET",
+    "aliases": [
+      "BET"
+    ]
+  },
+  {
+    "id": "nat-53",
+    "name": "BET Her",
+    "aliases": [
+      "BET Her"
+    ]
+  },
+  {
+    "id": "nat-54",
+    "name": "VH1",
+    "aliases": [
+      "VH1"
+    ]
+  },
+  {
+    "id": "nat-55",
+    "name": "MTV",
+    "aliases": [
+      "MTV"
+    ]
+  },
+  {
+    "id": "nat-56",
+    "name": "MTV2",
+    "aliases": [
+      "MTV2"
+    ]
+  },
+  {
+    "id": "nat-57",
+    "name": "MTV Classic",
+    "aliases": [
+      "MTV Classic"
+    ]
+  },
+  {
+    "id": "nat-58",
+    "name": "CMT",
+    "aliases": [
+      "CMT"
+    ]
+  },
+  {
+    "id": "nat-59",
+    "name": "TV Land",
+    "aliases": [
+      "TV Land"
+    ]
+  },
+  {
+    "id": "nat-60",
+    "name": "Pop TV",
+    "aliases": [
+      "Pop TV"
+    ]
+  },
+  {
+    "id": "nat-61",
+    "name": "Game Show Network",
+    "aliases": [
+      "Game Show Network"
+    ]
+  },
+  {
+    "id": "nat-62",
+    "name": "Buzzr",
+    "aliases": [
+      "Buzzr"
+    ]
+  },
+  {
+    "id": "nat-63",
+    "name": "Cozi TV",
+    "aliases": [
+      "Cozi TV"
+    ]
+  },
+  {
+    "id": "nat-64",
+    "name": "Start TV",
+    "aliases": [
+      "Start TV"
+    ]
+  },
+  {
+    "id": "nat-65",
+    "name": "Dabl",
+    "aliases": [
+      "Dabl"
+    ]
+  },
+  {
+    "id": "nat-66",
+    "name": "Comedy.TV",
+    "aliases": [
+      "Comedy.TV"
+    ]
+  },
+  {
+    "id": "nat-67",
+    "name": "Pluto Sci-Fi",
+    "aliases": [
+      "Pluto Sci-Fi"
+    ]
+  },
+  {
+    "id": "nat-68",
+    "name": "Pluto Action Movies",
+    "aliases": [
+      "Pluto Action Movies"
+    ]
+  },
+  {
+    "id": "nat-69",
+    "name": "Tubi Live Movies",
+    "aliases": [
+      "Tubi Live Movies"
+    ]
+  },
+  {
+    "id": "nat-70",
+    "name": "Roku Live Cinema",
+    "aliases": [
+      "Roku Live Cinema"
+    ]
+  },
+  {
+    "id": "nat-71",
+    "name": "CNN",
+    "aliases": [
+      "CNN"
+    ]
+  },
+  {
+    "id": "nat-72",
+    "name": "Fox News Channel",
+    "aliases": [
+      "Fox News Channel"
+    ]
+  },
+  {
+    "id": "nat-73",
+    "name": "MSNBC",
+    "aliases": [
+      "MSNBC"
+    ]
+  },
+  {
+    "id": "nat-74",
+    "name": "CNBC",
+    "aliases": [
+      "CNBC"
+    ]
+  },
+  {
+    "id": "nat-75",
+    "name": "Fox Business",
+    "aliases": [
+      "Fox Business"
+    ]
+  },
+  {
+    "id": "nat-76",
+    "name": "BBC News",
+    "aliases": [
+      "BBC News"
+    ]
+  },
+  {
+    "id": "nat-77",
+    "name": "NewsNation",
+    "aliases": [
+      "NewsNation"
+    ]
+  },
+  {
+    "id": "nat-78",
+    "name": "C-SPAN",
+    "aliases": [
+      "C-SPAN"
+    ]
+  },
+  {
+    "id": "nat-79",
+    "name": "C-SPAN2",
+    "aliases": [
+      "C-SPAN2"
+    ]
+  },
+  {
+    "id": "nat-80",
+    "name": "The Weather Channel",
+    "aliases": [
+      "The Weather Channel"
+    ]
+  },
+  {
+    "id": "nat-81",
+    "name": "AccuWeather",
+    "aliases": [
+      "AccuWeather"
+    ]
+  },
+  {
+    "id": "nat-82",
+    "name": "NBC News NOW",
+    "aliases": [
+      "NBC News NOW"
+    ]
+  },
+  {
+    "id": "nat-83",
+    "name": "Discovery Channel",
+    "aliases": [
+      "Discovery Channel"
+    ]
+  },
+  {
+    "id": "nat-84",
+    "name": "HGTV",
+    "aliases": [
+      "HGTV"
+    ]
+  },
+  {
+    "id": "nat-85",
+    "name": "Food Network",
+    "aliases": [
+      "Food Network"
+    ]
+  },
+  {
+    "id": "nat-86",
+    "name": "National Geographic",
+    "aliases": [
+      "National Geographic"
+    ]
+  },
+  {
+    "id": "nat-87",
+    "name": "Nat Geo Wild",
+    "aliases": [
+      "Nat Geo Wild"
+    ]
+  },
+  {
+    "id": "nat-88",
+    "name": "History",
+    "aliases": [
+      "History"
+    ]
+  },
+  {
+    "id": "nat-89",
+    "name": "TLC",
+    "aliases": [
+      "TLC"
+    ]
+  },
+  {
+    "id": "nat-90",
+    "name": "Animal Planet",
+    "aliases": [
+      "Animal Planet"
+    ]
+  },
+  {
+    "id": "nat-91",
+    "name": "Science Channel",
+    "aliases": [
+      "Science Channel"
+    ]
+  },
+  {
+    "id": "nat-92",
+    "name": "Travel Channel",
+    "aliases": [
+      "Travel Channel"
+    ]
+  },
+  {
+    "id": "nat-93",
+    "name": "Cooking Channel",
+    "aliases": [
+      "Cooking Channel"
+    ]
+  },
+  {
+    "id": "nat-94",
+    "name": "Magnolia Network",
+    "aliases": [
+      "Magnolia Network"
+    ]
+  },
+  {
+    "id": "nat-95",
+    "name": "Smithsonian Channel",
+    "aliases": [
+      "Smithsonian Channel"
+    ]
+  },
+  {
+    "id": "nat-96",
+    "name": "Destination America",
+    "aliases": [
+      "Destination America"
+    ]
+  },
+  {
+    "id": "nat-97",
+    "name": "American Heroes Channel",
+    "aliases": [
+      "American Heroes Channel"
+    ]
+  },
+  {
+    "id": "nat-98",
+    "name": "Discovery Life",
+    "aliases": [
+      "Discovery Life"
+    ]
+  },
+  {
+    "id": "nat-99",
+    "name": "Tastemade",
+    "aliases": [
+      "Tastemade"
+    ]
+  },
+  {
+    "id": "nat-100",
+    "name": "QVC / HSN",
+    "aliases": [
+      "QVC / HSN"
+    ]
+  },
+  {
+    "id": "nat-101",
+    "name": "Disney Channel",
+    "aliases": [
+      "Disney Channel"
+    ]
+  },
+  {
+    "id": "nat-102",
+    "name": "Disney Junior",
+    "aliases": [
+      "Disney Junior"
+    ]
+  },
+  {
+    "id": "nat-103",
+    "name": "Disney XD",
+    "aliases": [
+      "Disney XD"
+    ]
+  },
+  {
+    "id": "nat-104",
+    "name": "Nickelodeon",
+    "aliases": [
+      "Nickelodeon"
+    ]
+  },
+  {
+    "id": "nat-105",
+    "name": "Nick Jr.",
+    "aliases": [
+      "Nick Jr."
+    ]
+  },
+  {
+    "id": "nat-106",
+    "name": "Nicktoons",
+    "aliases": [
+      "Nicktoons"
+    ]
+  },
+  {
+    "id": "nat-107",
+    "name": "TeenNick",
+    "aliases": [
+      "TeenNick"
+    ]
+  },
+  {
+    "id": "nat-108",
+    "name": "Cartoon Network",
+    "aliases": [
+      "Cartoon Network"
+    ]
+  },
+  {
+    "id": "nat-109",
+    "name": "Adult Swim",
+    "aliases": [
+      "Adult Swim"
+    ]
+  },
+  {
+    "id": "nat-110",
+    "name": "PBS Kids",
+    "aliases": [
+      "PBS Kids"
+    ]
+  },
+  {
+    "id": "nat-111",
+    "name": "Universal Kids",
+    "aliases": [
+      "Universal Kids"
+    ]
+  },
+  {
+    "id": "nat-112",
+    "name": "Pluto Action Movies",
+    "aliases": [
+      "Pluto Action Movies"
+    ]
+  },
+  {
+    "id": "nat-113",
+    "name": "Pluto Thrillers",
+    "aliases": [
+      "Pluto Thrillers"
+    ]
+  },
+  {
+    "id": "nat-114",
+    "name": "Pluto Sci-Fi",
+    "aliases": [
+      "Pluto Sci-Fi"
+    ]
+  },
+  {
+    "id": "nat-115",
+    "name": "Pluto Horror",
+    "aliases": [
+      "Pluto Horror"
+    ]
+  },
+  {
+    "id": "nat-116",
+    "name": "Pluto Comedy Movies",
+    "aliases": [
+      "Pluto Comedy Movies"
+    ]
+  },
+  {
+    "id": "nat-117",
+    "name": "Pluto Drama Movies",
+    "aliases": [
+      "Pluto Drama Movies"
+    ]
+  },
+  {
+    "id": "nat-118",
+    "name": "Pluto Romance Movies",
+    "aliases": [
+      "Pluto Romance Movies"
+    ]
+  },
+  {
+    "id": "nat-119",
+    "name": "Pluto Family Movies",
+    "aliases": [
+      "Pluto Family Movies"
+    ]
+  },
+  {
+    "id": "nat-120",
+    "name": "Pluto Westerns",
+    "aliases": [
+      "Pluto Westerns"
+    ]
+  },
+  {
+    "id": "nat-121",
+    "name": "Pluto Cinema World",
+    "aliases": [
+      "Pluto Cinema World"
+    ]
+  },
+  {
+    "id": "nat-122",
+    "name": "Pluto Black Cinema",
+    "aliases": [
+      "Pluto Black Cinema"
+    ]
+  },
+  {
+    "id": "nat-123",
+    "name": "Pluto Holiday Favorites",
+    "aliases": [
+      "Pluto Holiday Favorites"
+    ]
+  },
+  {
+    "id": "nat-124",
+    "name": "Pluto Classic TV",
+    "aliases": [
+      "Pluto Classic TV"
+    ]
+  },
+  {
+    "id": "nat-125",
+    "name": "Pluto Comedy Central",
+    "aliases": [
+      "Pluto Comedy Central"
+    ]
+  },
+  {
+    "id": "nat-126",
+    "name": "Pluto Stand-Up Comedy",
+    "aliases": [
+      "Pluto Stand-Up Comedy"
+    ]
+  },
+  {
+    "id": "nat-127",
+    "name": "Pluto Star Trek",
+    "aliases": [
+      "Pluto Star Trek"
+    ]
+  },
+  {
+    "id": "nat-128",
+    "name": "Pluto CSI",
+    "aliases": [
+      "Pluto CSI"
+    ]
+  },
+  {
+    "id": "nat-129",
+    "name": "Pluto Survivor",
+    "aliases": [
+      "Pluto Survivor"
+    ]
+  },
+  {
+    "id": "nat-130",
+    "name": "Pluto Game Shows",
+    "aliases": [
+      "Pluto Game Shows"
+    ]
+  },
+  {
+    "id": "nat-131",
+    "name": "Pluto True Crime",
+    "aliases": [
+      "Pluto True Crime"
+    ]
+  },
+  {
+    "id": "nat-132",
+    "name": "Pluto Reality",
+    "aliases": [
+      "Pluto Reality"
+    ]
+  },
+  {
+    "id": "nat-133",
+    "name": "Pluto Anime",
+    "aliases": [
+      "Pluto Anime"
+    ]
+  },
+  {
+    "id": "nat-134",
+    "name": "Pluto MTV Nostalgia",
+    "aliases": [
+      "Pluto MTV Nostalgia"
+    ]
+  },
+  {
+    "id": "nat-135",
+    "name": "Pluto MTV Hip Hop",
+    "aliases": [
+      "Pluto MTV Hip Hop"
+    ]
+  },
+  {
+    "id": "nat-136",
+    "name": "Pluto CBS News",
+    "aliases": [
+      "Pluto CBS News"
+    ]
+  },
+  {
+    "id": "nat-137",
+    "name": "Pluto NBC News NOW",
+    "aliases": [
+      "Pluto NBC News NOW"
+    ]
+  },
+  {
+    "id": "nat-138",
+    "name": "Pluto Sky News",
+    "aliases": [
+      "Pluto Sky News"
+    ]
+  },
+  {
+    "id": "nat-139",
+    "name": "Pluto BBC News",
+    "aliases": [
+      "Pluto BBC News"
+    ]
+  },
+  {
+    "id": "nat-140",
+    "name": "Pluto Bloomberg",
+    "aliases": [
+      "Pluto Bloomberg"
+    ]
+  },
+  {
+    "id": "nat-141",
+    "name": "Pluto Weather",
+    "aliases": [
+      "Pluto Weather"
+    ]
+  },
+  {
+    "id": "nat-142",
+    "name": "Pluto Sports",
+    "aliases": [
+      "Pluto Sports"
+    ]
+  },
+  {
+    "id": "nat-143",
+    "name": "Pluto CBS Sports Golazo",
+    "aliases": [
+      "Pluto CBS Sports Golazo"
+    ]
+  },
+  {
+    "id": "nat-144",
+    "name": "Pluto NFL Channel",
+    "aliases": [
+      "Pluto NFL Channel"
+    ]
+  },
+  {
+    "id": "nat-145",
+    "name": "Pluto NBA Channel",
+    "aliases": [
+      "Pluto NBA Channel"
+    ]
+  },
+  {
+    "id": "nat-146",
+    "name": "Pluto MLB Channel",
+    "aliases": [
+      "Pluto MLB Channel"
+    ]
+  },
+  {
+    "id": "nat-147",
+    "name": "Pluto Golf",
+    "aliases": [
+      "Pluto Golf"
+    ]
+  },
+  {
+    "id": "nat-148",
+    "name": "Pluto Motorsports",
+    "aliases": [
+      "Pluto Motorsports"
+    ]
+  },
+  {
+    "id": "nat-149",
+    "name": "Pluto Outdoors",
+    "aliases": [
+      "Pluto Outdoors"
+    ]
+  },
+  {
+    "id": "nat-150",
+    "name": "Pluto Kids",
+    "aliases": [
+      "Pluto Kids"
+    ]
+  },
+  {
+    "id": "nat-151",
+    "name": "Pluto Nick Jr.",
+    "aliases": [
+      "Pluto Nick Jr."
+    ]
+  },
+  {
+    "id": "nat-152",
+    "name": "Pluto SpongeBob",
+    "aliases": [
+      "Pluto SpongeBob"
+    ]
+  },
+  {
+    "id": "nat-153",
+    "name": "Pluto Fairly OddParents",
+    "aliases": [
+      "Pluto Fairly OddParents"
+    ]
+  },
+  {
+    "id": "nat-154",
+    "name": "Pluto Explore",
+    "aliases": [
+      "Pluto Explore"
+    ]
+  },
+  {
+    "id": "nat-155",
+    "name": "Pluto Food & Home",
+    "aliases": [
+      "Pluto Food & Home"
+    ]
+  },
+  {
+    "id": "nat-156",
+    "name": "Pluto Cooking",
+    "aliases": [
+      "Pluto Cooking"
+    ]
+  },
+  {
+    "id": "nat-157",
+    "name": "Pluto History",
+    "aliases": [
+      "Pluto History"
+    ]
+  },
+  {
+    "id": "nat-158",
+    "name": "Pluto Science",
+    "aliases": [
+      "Pluto Science"
+    ]
+  },
+  {
+    "id": "nat-159",
+    "name": "Pluto Animals",
+    "aliases": [
+      "Pluto Animals"
+    ]
+  },
+  {
+    "id": "nat-160",
+    "name": "Pluto Travel",
+    "aliases": [
+      "Pluto Travel"
+    ]
+  },
+  {
+    "id": "nat-161",
+    "name": "Pluto Tastemade",
+    "aliases": [
+      "Pluto Tastemade"
+    ]
+  },
+  {
+    "id": "nat-162",
+    "name": "Tubi Sports Live",
+    "aliases": [
+      "Tubi Sports Live"
+    ]
+  },
+  {
+    "id": "nat-163",
+    "name": "Tubi FOX Sports",
+    "aliases": [
+      "Tubi FOX Sports"
+    ]
+  },
+  {
+    "id": "nat-164",
+    "name": "Tubi NFL Channel",
+    "aliases": [
+      "Tubi NFL Channel"
+    ]
+  },
+  {
+    "id": "nat-165",
+    "name": "Tubi NBA Channel",
+    "aliases": [
+      "Tubi NBA Channel"
+    ]
+  },
+  {
+    "id": "nat-166",
+    "name": "Tubi MLB Channel",
+    "aliases": [
+      "Tubi MLB Channel"
+    ]
+  },
+  {
+    "id": "nat-167",
+    "name": "Tubi NHL Channel",
+    "aliases": [
+      "Tubi NHL Channel"
+    ]
+  },
+  {
+    "id": "nat-168",
+    "name": "Tubi beIN Sports XTRA",
+    "aliases": [
+      "Tubi beIN Sports XTRA"
+    ]
+  },
+  {
+    "id": "nat-169",
+    "name": "Tubi PGA TOUR",
+    "aliases": [
+      "Tubi PGA TOUR"
+    ]
+  },
+  {
+    "id": "nat-170",
+    "name": "Tubi ACCDN",
+    "aliases": [
+      "Tubi ACCDN"
+    ]
+  },
+  {
+    "id": "nat-171",
+    "name": "Tubi PAC-12 Insider",
+    "aliases": [
+      "Tubi PAC-12 Insider"
+    ]
+  },
+  {
+    "id": "nat-172",
+    "name": "Tubi ABC News Live",
+    "aliases": [
+      "Tubi ABC News Live"
+    ]
+  },
+  {
+    "id": "nat-173",
+    "name": "Tubi NBC News NOW",
+    "aliases": [
+      "Tubi NBC News NOW"
+    ]
+  },
+  {
+    "id": "nat-174",
+    "name": "Tubi LiveNOW from FOX",
+    "aliases": [
+      "Tubi LiveNOW from FOX"
+    ]
+  },
+  {
+    "id": "nat-175",
+    "name": "Tubi Bloomberg TV+",
+    "aliases": [
+      "Tubi Bloomberg TV+"
+    ]
+  },
+  {
+    "id": "nat-176",
+    "name": "Tubi Cheddar News",
+    "aliases": [
+      "Tubi Cheddar News"
+    ]
+  },
+  {
+    "id": "nat-177",
+    "name": "Tubi USA Today News",
+    "aliases": [
+      "Tubi USA Today News"
+    ]
+  },
+  {
+    "id": "nat-178",
+    "name": "Tubi Estrella News",
+    "aliases": [
+      "Tubi Estrella News"
+    ]
+  },
+  {
+    "id": "nat-179",
+    "name": "Tubi Court TV",
+    "aliases": [
+      "Tubi Court TV"
+    ]
+  },
+  {
+    "id": "nat-180",
+    "name": "Tubi Dateline 24/7",
+    "aliases": [
+      "Tubi Dateline 24/7"
+    ]
+  },
+  {
+    "id": "nat-181",
+    "name": "Tubi Forensic Files",
+    "aliases": [
+      "Tubi Forensic Files"
+    ]
+  },
+  {
+    "id": "nat-182",
+    "name": "Tubi FBI Files",
+    "aliases": [
+      "Tubi FBI Files"
+    ]
+  },
+  {
+    "id": "nat-183",
+    "name": "Tubi Cold Case Files",
+    "aliases": [
+      "Tubi Cold Case Files"
+    ]
+  },
+  {
+    "id": "nat-184",
+    "name": "Tubi FilmRise True Crime",
+    "aliases": [
+      "Tubi FilmRise True Crime"
+    ]
+  },
+  {
+    "id": "nat-185",
+    "name": "Tubi CINEVAULT",
+    "aliases": [
+      "Tubi CINEVAULT"
+    ]
+  },
+  {
+    "id": "nat-186",
+    "name": "Tubi CINEVAULT Classics",
+    "aliases": [
+      "Tubi CINEVAULT Classics"
+    ]
+  },
+  {
+    "id": "nat-187",
+    "name": "Tubi CINEVAULT Westerns",
+    "aliases": [
+      "Tubi CINEVAULT Westerns"
+    ]
+  },
+  {
+    "id": "nat-188",
+    "name": "Tubi MovieSphere",
+    "aliases": [
+      "Tubi MovieSphere"
+    ]
+  },
+  {
+    "id": "nat-189",
+    "name": "Tubi Maverick Black Cinema",
+    "aliases": [
+      "Tubi Maverick Black Cinema"
+    ]
+  },
+  {
+    "id": "nat-190",
+    "name": "Tubi FilmRise Black TV",
+    "aliases": [
+      "Tubi FilmRise Black TV"
+    ]
+  },
+  {
+    "id": "nat-191",
+    "name": "Tubi Alien Nation by DUST",
+    "aliases": [
+      "Tubi Alien Nation by DUST"
+    ]
+  },
+  {
+    "id": "nat-192",
+    "name": "Tubi HauntTV",
+    "aliases": [
+      "Tubi HauntTV"
+    ]
+  },
+  {
+    "id": "nat-193",
+    "name": "Tubi Classic Doctor Who",
+    "aliases": [
+      "Tubi Classic Doctor Who"
+    ]
+  },
+  {
+    "id": "nat-194",
+    "name": "Tubi MST3K",
+    "aliases": [
+      "Tubi MST3K"
+    ]
+  },
+  {
+    "id": "nat-195",
+    "name": "Tubi Carol Burnett Show",
+    "aliases": [
+      "Tubi Carol Burnett Show"
+    ]
+  },
+  {
+    "id": "nat-196",
+    "name": "Tubi Johnny Carson Show",
+    "aliases": [
+      "Tubi Johnny Carson Show"
+    ]
+  },
+  {
+    "id": "nat-197",
+    "name": "Tubi BUZZR",
+    "aliases": [
+      "Tubi BUZZR"
+    ]
+  },
+  {
+    "id": "nat-198",
+    "name": "Tubi Supermarket Sweep",
+    "aliases": [
+      "Tubi Supermarket Sweep"
+    ]
+  },
+  {
+    "id": "nat-199",
+    "name": "Tubi BBC Earth",
+    "aliases": [
+      "Tubi BBC Earth"
+    ]
+  },
+  {
+    "id": "nat-200",
+    "name": "Tubi America's Test Kitchen",
+    "aliases": [
+      "Tubi America's Test Kitchen"
+    ]
+  },
+  {
+    "id": "nat-201",
+    "name": "Tubi Kartoon Channel",
+    "aliases": [
+      "Tubi Kartoon Channel"
+    ]
+  },
+  {
+    "id": "nat-202",
+    "name": "Roku CBS Sports HQ",
+    "aliases": [
+      "Roku CBS Sports HQ"
+    ]
+  },
+  {
+    "id": "nat-203",
+    "name": "Roku CBS Sports Golazo",
+    "aliases": [
+      "Roku CBS Sports Golazo"
+    ]
+  },
+  {
+    "id": "nat-204",
+    "name": "Roku FanDuel TV Extra",
+    "aliases": [
+      "Roku FanDuel TV Extra"
+    ]
+  },
+  {
+    "id": "nat-205",
+    "name": "Roku Red Bull TV",
+    "aliases": [
+      "Roku Red Bull TV"
+    ]
+  },
+  {
+    "id": "nat-206",
+    "name": "Roku Real Madrid TV",
+    "aliases": [
+      "Roku Real Madrid TV"
+    ]
+  },
+  {
+    "id": "nat-207",
+    "name": "Roku Azteca Deportes",
+    "aliases": [
+      "Roku Azteca Deportes"
+    ]
+  },
+  {
+    "id": "nat-208",
+    "name": "Roku CBS News Streaming",
+    "aliases": [
+      "Roku CBS News Streaming"
+    ]
+  },
+  {
+    "id": "nat-209",
+    "name": "Roku Fox Live Now",
+    "aliases": [
+      "Roku Fox Live Now"
+    ]
+  },
+  {
+    "id": "nat-210",
+    "name": "Roku Fox Weather",
+    "aliases": [
+      "Roku Fox Weather"
+    ]
+  },
+  {
+    "id": "nat-211",
+    "name": "Roku WeatherNation",
+    "aliases": [
+      "Roku WeatherNation"
+    ]
+  },
+  {
+    "id": "nat-212",
+    "name": "Roku Euronews English",
+    "aliases": [
+      "Roku Euronews English"
+    ]
+  },
+  {
+    "id": "nat-213",
+    "name": "Roku NewsmaxTV Live",
+    "aliases": [
+      "Roku NewsmaxTV Live"
+    ]
+  },
+  {
+    "id": "nat-214",
+    "name": "Roku Yahoo Finance",
+    "aliases": [
+      "Roku Yahoo Finance"
+    ]
+  },
+  {
+    "id": "nat-215",
+    "name": "Roku LX News",
+    "aliases": [
+      "Roku LX News"
+    ]
+  },
+  {
+    "id": "nat-216",
+    "name": "Roku Very Local",
+    "aliases": [
+      "Roku Very Local"
+    ]
+  },
+  {
+    "id": "nat-217",
+    "name": "Roku Haystack News",
+    "aliases": [
+      "Roku Haystack News"
+    ]
+  },
+  {
+    "id": "nat-218",
+    "name": "Roku Midnight Pulp",
+    "aliases": [
+      "Roku Midnight Pulp"
+    ]
+  },
+  {
+    "id": "nat-219",
+    "name": "Roku Dust Sci-Fi",
+    "aliases": [
+      "Roku Dust Sci-Fi"
+    ]
+  },
+  {
+    "id": "nat-220",
+    "name": "Roku RetroCrush",
+    "aliases": [
+      "Roku RetroCrush"
+    ]
+  },
+  {
+    "id": "nat-221",
+    "name": "Roku CONtv",
+    "aliases": [
+      "Roku CONtv"
+    ]
+  },
+  {
+    "id": "nat-222",
+    "name": "Roku FilmRise Sci-Fi",
+    "aliases": [
+      "Roku FilmRise Sci-Fi"
+    ]
+  },
+  {
+    "id": "nat-223",
+    "name": "Roku FilmRise Anime",
+    "aliases": [
+      "Roku FilmRise Anime"
+    ]
+  },
+  {
+    "id": "nat-224",
+    "name": "Roku MGM Sci-Fi",
+    "aliases": [
+      "Roku MGM Sci-Fi"
+    ]
+  },
+  {
+    "id": "nat-225",
+    "name": "Roku Hallmark Movies & More",
+    "aliases": [
+      "Roku Hallmark Movies & More"
+    ]
+  },
+  {
+    "id": "nat-226",
+    "name": "Roku IFC Films Picks",
+    "aliases": [
+      "Roku IFC Films Picks"
+    ]
+  },
+  {
+    "id": "nat-227",
+    "name": "Roku Gravitas Movies",
+    "aliases": [
+      "Roku Gravitas Movies"
+    ]
+  },
+  {
+    "id": "nat-228",
+    "name": "Roku The Asylum",
+    "aliases": [
+      "Roku The Asylum"
+    ]
+  },
+  {
+    "id": "nat-229",
+    "name": "Roku TruBlu Crime",
+    "aliases": [
+      "Roku TruBlu Crime"
+    ]
+  },
+  {
+    "id": "nat-230",
+    "name": "Roku Baywatch",
+    "aliases": [
+      "Roku Baywatch"
+    ]
+  },
+  {
+    "id": "nat-231",
+    "name": "Roku Little House",
+    "aliases": [
+      "Roku Little House"
+    ]
+  },
+  {
+    "id": "nat-232",
+    "name": "Roku Hell's Kitchen",
+    "aliases": [
+      "Roku Hell's Kitchen"
+    ]
+  },
+  {
+    "id": "nat-233",
+    "name": "Roku Kitchen Nightmares",
+    "aliases": [
+      "Roku Kitchen Nightmares"
+    ]
+  },
+  {
+    "id": "nat-234",
+    "name": "Roku Architectural Digest",
+    "aliases": [
+      "Roku Architectural Digest"
+    ]
+  },
+  {
+    "id": "nat-235",
+    "name": "Roku Family Handyman",
+    "aliases": [
+      "Roku Family Handyman"
+    ]
+  },
+  {
+    "id": "nat-236",
+    "name": "Roku QVC+ and HSN+",
+    "aliases": [
+      "Roku QVC+ and HSN+"
+    ]
+  },
+  {
+    "id": "nat-237",
+    "name": "Roku iHeart 80s",
+    "aliases": [
+      "Roku iHeart 80s"
+    ]
+  },
+  {
+    "id": "nat-238",
+    "name": "Roku iHeart 2k",
+    "aliases": [
+      "Roku iHeart 2k"
+    ]
+  },
+  {
+    "id": "nat-239",
+    "name": "Roku LEGO Channel",
+    "aliases": [
+      "Roku LEGO Channel"
+    ]
+  },
+  {
+    "id": "nat-240",
+    "name": "Roku Transformers",
+    "aliases": [
+      "Roku Transformers"
+    ]
+  },
+  {
+    "id": "nat-241",
+    "name": "Roku The Wiggles",
+    "aliases": [
+      "Roku The Wiggles"
+    ]
+  },
+  {
+    "id": "nat-242",
+    "name": "Prime LiveNOW from FOX",
+    "aliases": [
+      "Prime LiveNOW from FOX"
+    ]
+  },
+  {
+    "id": "nat-243",
+    "name": "Prime CNN All Access",
+    "aliases": [
+      "Prime CNN All Access"
+    ]
+  },
+  {
+    "id": "nat-244",
+    "name": "Prime Fox News Radio",
+    "aliases": [
+      "Prime Fox News Radio"
+    ]
+  },
+  {
+    "id": "nat-245",
+    "name": "Prime Weather Command",
+    "aliases": [
+      "Prime Weather Command"
+    ]
+  },
+  {
+    "id": "nat-246",
+    "name": "Prime CNBC Ambition",
+    "aliases": [
+      "Prime CNBC Ambition"
+    ]
+  },
+  {
+    "id": "nat-247",
+    "name": "Prime beIN SPORTS Live",
+    "aliases": [
+      "Prime beIN SPORTS Live"
+    ]
+  },
+  {
+    "id": "nat-248",
+    "name": "Prime CAF Champions League",
+    "aliases": [
+      "Prime CAF Champions League"
+    ]
+  },
+  {
+    "id": "nat-249",
+    "name": "Prime Dateline NBC",
+    "aliases": [
+      "Prime Dateline NBC"
+    ]
+  },
+  {
+    "id": "nat-250",
+    "name": "Prime Law & Order",
+    "aliases": [
+      "Prime Law & Order"
+    ]
+  },
+  {
+    "id": "nat-251",
+    "name": "Prime Murder, She Wrote",
+    "aliases": [
+      "Prime Murder, She Wrote"
+    ]
+  },
+  {
+    "id": "nat-252",
+    "name": "Prime The First 48",
+    "aliases": [
+      "Prime The First 48"
+    ]
+  },
+  {
+    "id": "nat-253",
+    "name": "Prime Arrested Development",
+    "aliases": [
+      "Prime Arrested Development"
+    ]
+  },
+  {
+    "id": "nat-254",
+    "name": "Prime black-ish",
+    "aliases": [
+      "Prime black-ish"
+    ]
+  },
+  {
+    "id": "nat-255",
+    "name": "Prime Fresh Off the Boat",
+    "aliases": [
+      "Prime Fresh Off the Boat"
+    ]
+  },
+  {
+    "id": "nat-256",
+    "name": "Prime Tyler Perry House of Payne",
+    "aliases": [
+      "Prime Tyler Perry House of Payne"
+    ]
+  },
+  {
+    "id": "nat-257",
+    "name": "Prime Judy Justice",
+    "aliases": [
+      "Prime Judy Justice"
+    ]
+  },
+  {
+    "id": "nat-258",
+    "name": "Prime The Walking Dead",
+    "aliases": [
+      "Prime The Walking Dead"
+    ]
+  },
+  {
+    "id": "nat-259",
+    "name": "Prime Mayfair Witches",
+    "aliases": [
+      "Prime Mayfair Witches"
+    ]
+  },
+  {
+    "id": "nat-260",
+    "name": "Prime Batman & DC Films",
+    "aliases": [
+      "Prime Batman & DC Films"
+    ]
+  },
+  {
+    "id": "nat-261",
+    "name": "Prime Mission Impossible Block",
+    "aliases": [
+      "Prime Mission Impossible Block"
+    ]
+  },
+  {
+    "id": "nat-262",
+    "name": "Prime Death on the Nile",
+    "aliases": [
+      "Prime Death on the Nile"
+    ]
+  },
+  {
+    "id": "nat-263",
+    "name": "Prime Rudolph & Frosty",
+    "aliases": [
+      "Prime Rudolph & Frosty"
+    ]
+  },
+  {
+    "id": "nat-264",
+    "name": "Prime What About Bob",
+    "aliases": [
+      "Prime What About Bob"
+    ]
+  },
+  {
+    "id": "nat-265",
+    "name": "Prime Hang 'Em High",
+    "aliases": [
+      "Prime Hang 'Em High"
+    ]
+  },
+  {
+    "id": "nat-266",
+    "name": "Prime Joshy & Indie Films",
+    "aliases": [
+      "Prime Joshy & Indie Films"
+    ]
+  },
+  {
+    "id": "nat-267",
+    "name": "Prime Chasing Mavericks",
+    "aliases": [
+      "Prime Chasing Mavericks"
+    ]
+  },
+  {
+    "id": "nat-268",
+    "name": "Prime Anthony Bourdain",
+    "aliases": [
+      "Prime Anthony Bourdain"
+    ]
+  },
+  {
+    "id": "nat-269",
+    "name": "Prime Planet Earth Dynasties",
+    "aliases": [
+      "Prime Planet Earth Dynasties"
+    ]
+  },
+  {
+    "id": "nat-270",
+    "name": "Prime Antiques Roadshow",
+    "aliases": [
+      "Prime Antiques Roadshow"
+    ]
+  },
+  {
+    "id": "nat-271",
+    "name": "Prime Oxygen Murders of America",
+    "aliases": [
+      "Prime Oxygen Murders of America"
+    ]
+  },
+  {
+    "id": "nat-272",
+    "name": "Prime Snapped on Prime",
+    "aliases": [
+      "Prime Snapped on Prime"
+    ]
+  },
+  {
+    "id": "nat-273",
+    "name": "Prime Wild Kratts on Prime",
+    "aliases": [
+      "Prime Wild Kratts on Prime"
+    ]
+  },
+  {
+    "id": "nat-274",
+    "name": "Prime Madagascar Kids",
+    "aliases": [
+      "Prime Madagascar Kids"
+    ]
+  },
+  {
+    "id": "nat-275",
+    "name": "Prime Jack Frost Family",
+    "aliases": [
+      "Prime Jack Frost Family"
+    ]
+  },
+  {
+    "id": "nat-276",
+    "name": "Prime Hoot Family",
+    "aliases": [
+      "Prime Hoot Family"
+    ]
+  },
+  {
+    "id": "nat-277",
+    "name": "Prime CNN Table for Five",
+    "aliases": [
+      "Prime CNN Table for Five"
+    ]
+  },
+  {
+    "id": "nat-278",
+    "name": "Prime Aftermath Thriller",
+    "aliases": [
+      "Prime Aftermath Thriller"
+    ]
+  },
+  {
+    "id": "nat-279",
+    "name": "Prime Barbershop Cinema",
+    "aliases": [
+      "Prime Barbershop Cinema"
+    ]
+  },
+  {
+    "id": "nat-280",
+    "name": "Prime Bandits Cinema",
+    "aliases": [
+      "Prime Bandits Cinema"
+    ]
+  },
+  {
+    "id": "nat-281",
+    "name": "Prime Regretting You Cinema",
+    "aliases": [
+      "Prime Regretting You Cinema"
+    ]
+  }
+]
