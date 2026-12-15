@@ -32,21 +32,35 @@ def export(root,data,report):
     current={'asOf':data['asOf'],'expiresAt':data['asOf']+21600,'sources':ok,'activeFeeds':active,'files':files}
     previous=old['current'] if old and old['current']!=current else old.get('previous') if old else None
     template=Path(__file__).with_name('test-guide.html').read_text(encoding='utf-8')
-    template=template.replace('/*DATA*/','null').replace("const d=JSON.parse(document.getElementById('data').textContent), $=", "const d=await loadSnapshot(), $=").replace('<script>\n','<script type="module">\n'+LOADER+'\n',1)
+    template=template.replace('<option value="raw">Original feeds</option><option value="combined">Consolidated candidates</option>','<option value="combined">Consolidated candidates</option><option value="raw">Original feeds</option>').replace('d.entries.map(fn)','d.consolidated.flatMap(e=>e.variants||[e]).map(fn)').replace("$('view').onchange=()=>{page=0;render()}","$('view').onchange=async()=>{if($('view').value==='raw'&&!d.entries){try{d.entries=await loadDiagnostics()}catch(e){$('view').value='combined';alert(e.message)}}page=0;render()}").replace("if([...$(id).options].some(o=>o.value===saved[id]))","if(id!=='view'&&[...$(id).options].some(o=>o.value===saved[id]))").replace('/*DATA*/','null').replace("const d=JSON.parse(document.getElementById('data').textContent), $=", "const d=await loadSnapshot(), $=").replace('<script>\n','<script type="module">\n'+LOADER+'\n',1)
     atomic(root/'index.html',template.encode())
     new={'schema':1,'scope':scope,'current':current,'previous':previous}
     atomic(manifest,encode(new))
-    # Local test retains old immutable files to avoid races with open readers.
-    return {'status':'published-private','activeFeeds':active,'manifestBytes':manifest.stat().st_size,'gzipBytes':sum(x['gzipBytes'] for x in files.values()),'files':files,'retainedBytes':sum(p.stat().st_size for p in root.glob('*.json')),'previousAvailable':bool(previous)}
+    # Keep current and previous files; give open readers a six-hour grace period.
+    import time
+    keep={f['file'] for snap in (current,previous) if snap for f in snap['files'].values()}
+    removed=0
+    for path in root.glob('*.json'):
+        import re
+        if re.fullmatch(r'(metadata|entries|consolidated)-[a-f0-9]{64}\.json',path.name) and path.name not in keep and time.time()-path.stat().st_mtime>21600:
+            path.unlink(); removed+=1
+    return {'status':'published-private','activeFeeds':active,'manifestBytes':manifest.stat().st_size,'gzipBytes':sum(x['gzipBytes'] for x in files.values()),'files':files,'retainedBytes':sum(p.stat().st_size for p in root.glob('*.json')),'previousAvailable':bool(previous),'removedFiles':removed,'initialGzipBytes':files['metadata']['gzipBytes']+files['consolidated']['gzipBytes'],'diagnosticGzipBytes':files['entries']['gzipBytes']}
 
-LOADER=r'''async function loadSnapshot(){
+LOADER=r'''let diagnosticFile;
+async function fetchPart(f){
+ if(!/^(metadata|entries|consolidated)-[a-f0-9]{64}\.json$/.test(f.file))throw Error('Invalid file');
+ const r=await fetch(f.file,{cache:'force-cache'});if(!r.ok)throw Error('Missing bundle');const b=await r.arrayBuffer();
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');if(hash!==f.sha256)throw Error('Integrity mismatch');return JSON.parse(new TextDecoder().decode(b));
+}
+async function loadDiagnostics(){return fetchPart(diagnosticFile)}
+async function loadSnapshot(){
  const status=document.getElementById('status');
  try {
-  const r=await fetch('manifest.json',{cache:'no-store'});if(!r.ok)throw Error('Manifest unavailable');const m=await r.json();if(m.schema!==1)throw Error('Unknown schema');
-  for(const [kind,s] of [['current',m.current],['previous',m.previous]]){if(!s)continue;try{
-   const parts=await Promise.all(['metadata','entries','consolidated'].map(async k=>{const f=s.files[k];if(!/^(metadata|entries|consolidated)-[a-f0-9]{64}\.json$/.test(f.file))throw Error('Invalid file');const r=await fetch(f.file);if(!r.ok)throw Error('Missing bundle');const b=await r.arrayBuffer();const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');if(hash!==f.sha256)throw Error('Integrity mismatch');return JSON.parse(new TextDecoder().decode(b));}));
-   const note=document.createElement('p');note.textContent='External snapshot: '+kind+(Date.now()/1000>=s.expiresAt?' · STALE — schedules may be incomplete':'');document.querySelector('header').before(note);return {...parts[0],entries:parts[1],consolidated:parts[2]};
-  }catch(e){console.warn(kind,e);}}
-  throw Error('No valid snapshot');
+ const r=await fetch('manifest.json',{cache:'no-cache'});if(!r.ok)throw Error('Manifest unavailable');const m=await r.json();if(m.schema!==1)throw Error('Unknown schema');
+ for(const [kind,s] of [['current',m.current],['previous',m.previous]]){if(!s)continue;try{
+ const [metadata,consolidated]=await Promise.all(['metadata','consolidated'].map(k=>fetchPart(s.files[k])));diagnosticFile=s.files.entries;
+ const note=document.createElement('p');const update=()=>note.textContent='External snapshot: '+kind+(Date.now()/1000>=s.expiresAt?' · STALE — reload for updated schedules':'');update();document.querySelector('header').before(note);setInterval(()=>{if(!document.hidden)update()},30000);return {...metadata,entries:null,consolidated};
+ }catch(e){console.warn(kind,e);}}
+ throw Error('No valid snapshot');
  }catch(e){status.textContent='Guide unavailable: '+e.message;throw e;}
 }'''

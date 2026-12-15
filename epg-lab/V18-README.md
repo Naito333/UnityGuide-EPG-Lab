@@ -1,0 +1,2 @@
+# V18 private delivery
+Consolidated view loads first; original feeds load on demand. Manifest revalidates on page load, immutable files use browser cache. Stale notice updates while visible. Current and previous snapshots retained, obsolete content-addressed files removed after six-hour grace. No cloud publishing. Independent market/provider reuse and automatic manifest refresh remain pending. Use the same V17 directory to test previous snapshot retention. Do not publish private output.
