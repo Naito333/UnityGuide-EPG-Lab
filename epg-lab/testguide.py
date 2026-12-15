@@ -5,8 +5,9 @@ from directory import stable
 from consolidation import consolidate, metrics
 from regional import classify, MARKETS
 from market_registry import coverage
+from providers import select, PROVIDERS
 
-def bundle(report, schedules, sources, market=None):
+def bundle(report, schedules, sources, market=None, providers=None, observed_only=False, include_unknown=False):
     meta={s['id']:s for s in sources}
     entries=[]
     for e in report['candidateDirectory']['entries']:
@@ -17,11 +18,13 @@ def bundle(report, schedules, sources, market=None):
     if market:
         if market not in MARKETS: raise ValueError('Unknown guide market: '+market)
         entries=[e for e in entries if e['geoKind']!='local' or market in e['stationMarkets']]
-    return {'asOf':report['asOf'],'entries':consolidate(entries,False),'consolidated':consolidate(entries,now=report['asOf']),'register':report['verificationRegister'],'verified':False,'markets':{market:MARKETS[market]} if market else MARKETS,'marketCoverage':{market:all_coverage[market]} if market else all_coverage}
+    before=len(entries)
+    entries=select(entries,providers,observed_only,include_unknown)
+    return {'providerScope':{'selected':sorted(providers) if providers is not None else None,'observedOnly':observed_only,'includeUnknown':include_unknown,'before':before,'after':len(entries)},'providerLabels':PROVIDERS,'asOf':report['asOf'],'entries':consolidate(entries,False),'consolidated':consolidate(entries,now=report['asOf']),'register':report['verificationRegister'],'verified':False,'markets':{market:MARKETS[market]} if market else MARKETS,'marketCoverage':{market:all_coverage[market]} if market else all_coverage}
 
 def write_guide(path, data):
     # JSON is embedded as inert text; escape HTML delimiters to prevent injection.
     encoded=json.dumps(data,ensure_ascii=True,separators=(',',':')).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
     template=Path(__file__).with_name('test-guide.html').read_text(encoding="utf-8")
     Path(path).write_text(template.replace('/*DATA*/',encoded),encoding='utf-8')
-    return {**metrics(data['entries'],data['consolidated']),'marketCoverage':data.get('marketCoverage',{}),'feeds':len(data['entries']),'programs':sum(len(e['programs']) for e in data['entries']),'gzipBytes':len(gzip.compress(encoded.encode()))}
+    return {**metrics(data['entries'],data['consolidated']),'providerScope':data.get('providerScope',{}),'marketCoverage':data.get('marketCoverage',{}),'feeds':len(data['entries']),'programs':sum(len(e['programs']) for e in data['entries']),'gzipBytes':len(gzip.compress(encoded.encode()))}
