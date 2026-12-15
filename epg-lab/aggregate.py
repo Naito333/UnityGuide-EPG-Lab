@@ -190,7 +190,7 @@ def source_document(sources):
     return '\n'.join(lines)
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('--sources',default='sources.json'); p.add_argument('--channels',default='channels.json'); p.add_argument('--out',default='report.json'); p.add_argument('--local',action='append',default=[],help='source-id=local XMLTV path'); p.add_argument('--schedule',help='optional PRIVATE local output; do not publish without permission'); p.add_argument('--document',default='EPG-SOURCES.md'); p.add_argument('--now',type=int,default=int(time.time())); p.add_argument('--register',default='verification-register.json'); p.add_argument('--private-guide',help='generate local HTML; never publish without permission'); args=p.parse_args(); private_schedules={} if args.private_guide else None
+    p=argparse.ArgumentParser(); p.add_argument('--sources',default='sources.json'); p.add_argument('--channels',default='channels.json'); p.add_argument('--out',default='report.json'); p.add_argument('--local',action='append',default=[],help='source-id=local XMLTV path'); p.add_argument('--schedule',help='optional PRIVATE local output; do not publish without permission'); p.add_argument('--document',default='EPG-SOURCES.md'); p.add_argument('--now',type=int,default=int(time.time())); p.add_argument('--register',default='verification-register.json'); p.add_argument('--private-guide',help='generate local HTML; never publish without permission'); p.add_argument('--guide-market',help='limit private guide to selected market plus nonlocal candidates'); args=p.parse_args(); private_schedules={} if args.private_guide else None
     sources=json.loads(Path(args.sources).read_text()); channels=json.loads(Path(args.channels).read_text()); local=dict(x.split('=',1) for x in args.local); results=[]; stats=[]; t=time.monotonic()
     Path(args.document).write_text(source_document(sources),encoding="utf-8")
     for s in sources:
@@ -241,7 +241,7 @@ def main():
     report['candidateDirectory'],report['verificationRegister']=build(report,channels,previous)
     register.write_text(json.dumps(report['verificationRegister'],indent=2))
     if args.private_guide:
-        report["privateGuideMetrics"]=write_guide(args.private_guide,bundle(report,private_schedules,sources))
+        report["privateGuideMetrics"]=write_guide(args.private_guide,bundle(report,private_schedules,sources,market=args.guide_market))
     Path(args.out).write_text(json.dumps(report,indent=2)); print(json.dumps({**{k:v for k,v in report.items() if k not in ("candidateDirectory","verificationRegister")},"conflictAnalysis":{k:v for k,v in diagnostics.items() if k!="details"},"sources":[{k:v for k,v in r.items() if k not in ("inventory","unmatched","matchedIds","variantComparisons","variantCoverage","discovered")} for r in stats]},indent=2))
     if args.schedule and merged: Path(args.schedule).write_bytes(payload)
     return 0 if merged else 1

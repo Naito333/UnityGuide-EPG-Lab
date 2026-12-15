@@ -13,3 +13,8 @@ class GuideTests(unittest.TestCase):
             entries=[{'id':stable('s',f),'source':'s'} for f in ('a','b')]
             data=bundle({'asOf':1767225600,'candidateDirectory':{'entries':entries},'verificationRegister':{'entries':[]}},schedules,[source]);self.assertEqual(len(data['entries']),2)
             out=Path(tmp)/'guide.html';m=write_guide(out,data);self.assertEqual(m['programs'],2);self.assertIn('\\u003c/script\\u003e',out.read_text())
+    def test_market_scope(self):
+        entries=[dict(id='a',source='s',feedId='KSL-DT.us_locals1',name='KSL-DT'),dict(id='b',source='s',feedId='WABC-DT.us_locals1',name='WABC-DT'),dict(id='c',source='s',feedId='national',name='National')]
+        data=bundle({'asOf':10,'candidateDirectory':{'entries':entries},'verificationRegister':{'entries':[]}}, {e['id']:[(0,20,'A')] for e in entries},[{'id':'s'}],market='Salt Lake City')
+        self.assertEqual({e['id'] for e in data['entries']},{'a','c'})
+        self.assertEqual(set(data['markets']),{'Salt Lake City'})
