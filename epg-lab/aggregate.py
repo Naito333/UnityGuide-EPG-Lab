@@ -5,6 +5,7 @@ from testguide import bundle, write_guide
 UTC=dt.timezone.utc
 
 def norm(s): return re.sub(r'\s+', ' ', s.strip()).casefold()
+from consolidation import title_key
 def stamp(s):
     return int(dt.datetime.strptime(s.strip(), '%Y%m%d%H%M%S %z').timestamp())
 def attributes(names):
@@ -47,7 +48,7 @@ def parse(path, channels, now, end, reviewed=None, source=None, private_schedule
     aliases=collections.defaultdict(set)
     for c in channels:
         for a in c['aliases']: aliases[norm(a)].add(c['id'])
-    inventory={}; mapping={}; variants=collections.defaultdict(set); records=collections.defaultdict(set); ambiguous=0; invalid=0
+    inventory={}; mapping={}; variants=collections.defaultdict(set); private_meta={}; records=collections.defaultdict(set); ambiguous=0; invalid=0
     with open(path,'rb') as raw:
         stream=gzip.GzipFile(fileobj=raw) if raw.read(2)==b'\x1f\x8b' else raw
         raw.seek(0)
@@ -86,6 +87,8 @@ def parse(path, channels, now, end, reviewed=None, source=None, private_schedule
                         if not title or not 0<b-a<=86400: raise ValueError('invalid interval')
                         if a<end and b>now:
                             variants[fid].add((a,b,title))
+                            if private_schedules is not None:
+                                private_meta[(fid,a,b,title)]={k:v for k,v in {"episode":e.findtext("sub-title"),"episodeNumber":e.findtext("episode-num"),"new":True if e.find("new") is not None else None}.items() if v is not None}
                             if cid: records[cid].add((a,b,title))
                     except (ValueError,KeyError): invalid+=1
                 root.remove(e)
@@ -139,7 +142,7 @@ def parse(path, channels, now, end, reviewed=None, source=None, private_schedule
         discovered.append(dict(id="discovered-"+hashlib.sha256((source.get("id", "")+"\0"+fid).encode()).hexdigest()[:24],feedId=fid,names=info["names"],resolutions=info["resolutions"],feedLabels=info["feedLabels"],country=source.get("country","US"),provider=source.get("provider"),distributionPlatform=info["platform"],candidateTargetIds=info["matches"],programCount=len(items),current=any(a<=now<b for a,b,_ in items),reviewRequired=True))
     if private_schedules is not None:
         for fid, items in variants.items():
-            if items: private_schedules[stable(source.get("id", ""),fid)]=sorted(items)
+            if items: private_schedules[stable(source.get("id", ""),fid)]= [(*p,private_meta.get((fid,*p),{})) for p in sorted(items)]
     variant_coverage=[dict(feedId=fid,programCount=len(items),current=any(a<=now<b for a,b,_ in items)) for fid,items in sorted(variants.items())]
     return records,dict(blockedAssociations=blocked,discovered=discovered,sharedSchedules=shared,variantComparisons=comparisons,variantCoverage=variant_coverage,inventoryCount=len(inventory),inventory=[dict(feedId=k,**v) for k,v in sorted(inventory.items())],unmatched=missing,collisions=collisions,matchedIds=sorted(matched_ids),matched=len(matched_ids),ambiguous=ambiguous,invalid=invalid)
 
@@ -153,12 +156,12 @@ def merge(results, diagnostics=None, now=None):
             for a,b,title in sorted(items):
                 overlaps=[p for p in merged[cid] if a<p['stopUtc'] and b>p['startUtc']]
                 if overlaps:
-                    exact=[p for p in overlaps if (a,b,norm(title))==(p['startUtc'],p['stopUtc'],norm(p['title']))]
+                    exact=[p for p in overlaps if (a,b,title_key(title))==(p['startUtc'],p['stopUtc'],title_key(p['title']))]
                     if not exact:
                         conflicts+=1; affected.add(cid)
                         kinds=[]; competing=[]
                         for p in overlaps:
-                            same=norm(title)==norm(p['title'])
+                            same=title_key(title)==title_key(p['title'])
                             kind=('same_title_different_interval' if same else 'different_title_same_interval' if (a,b)==(p['startUtc'],p['stopUtc']) else 'different_title_overlapping_interval')
                             kinds.append(kind)
                             competing.append(dict(**record(p),classification=kind))

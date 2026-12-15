@@ -2,6 +2,7 @@
 import json,gzip
 from pathlib import Path
 from directory import stable
+from consolidation import consolidate
 
 def bundle(report, schedules, sources):
     meta={s['id']:s for s in sources}
@@ -11,11 +12,11 @@ def bundle(report, schedules, sources):
         if not items: continue
         s=meta[e['source']]
         entries.append({**e,'market':s.get('coverage','Unknown'),'country':s.get('country','Unknown'),'category':'FAST' if e.get('platform') else 'Unclassified','programs':sorted(items)})
-    return {'asOf':report['asOf'],'entries':entries,'register':report['verificationRegister'],'verified':False}
+    return {'asOf':report['asOf'],'entries':consolidate(entries,False),'consolidated':consolidate(entries),'register':report['verificationRegister'],'verified':False}
 
 def write_guide(path, data):
     # JSON is embedded as inert text; escape HTML delimiters to prevent injection.
     encoded=json.dumps(data,ensure_ascii=True,separators=(',',':')).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
-    template=Path(__file__).with_name('test-guide.html').read_text()
+    template=Path(__file__).with_name('test-guide.html').read_text(encoding="utf-8")
     Path(path).write_text(template.replace('/*DATA*/',encoded),encoding='utf-8')
     return {'feeds':len(data['entries']),'programs':sum(len(e['programs']) for e in data['entries']),'gzipBytes':len(gzip.compress(encoded.encode()))}
