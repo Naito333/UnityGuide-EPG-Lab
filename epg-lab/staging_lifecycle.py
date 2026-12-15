@@ -1,14 +1,18 @@
 """Restore and verify only synthetic snapshots from the fixed staging origin."""
-import hashlib, json, re, sys
+import hashlib, json, re, sys, subprocess, tempfile
 from pathlib import Path
-from urllib.request import urlopen, Request
 ORIGIN='https://unityguide-epg-staging.dlgustafson1.workers.dev/'
 LIMIT=25*1024*1024
 
 def fetch(name):
-    with urlopen(Request(ORIGIN+name,headers={'Cache-Control':'no-cache'}),timeout=30) as r:
-        if r.geturl()!=ORIGIN+name: raise ValueError('Unexpected redirect')
-        raw=r.read(LIMIT+1)
+    # Use the same HTTP client as the successful V22 manifest check.
+    with tempfile.TemporaryDirectory() as tmp:
+        target=Path(tmp)/'asset'
+        subprocess.run(['curl','--fail','--silent','--show-error',
+                        '--connect-timeout','10','--max-time','30',
+                        '--max-filesize',str(LIMIT),'--retry','2',
+                        '--output',str(target),ORIGIN+name],check=True)
+        raw=target.read_bytes()
     if len(raw)>LIMIT: raise ValueError('Asset too large')
     return raw
 
