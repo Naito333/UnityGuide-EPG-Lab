@@ -3,7 +3,8 @@ import json, gzip, hashlib, os, tempfile
 from pathlib import Path
 from testguide import write_guide
 from shared_delivery import split, pack_rows
-from selective_delivery import objects, LOADER as SELECTIVE_LOADER
+from selective_delivery import LOADER as SELECTIVE_LOADER
+from batch_delivery import packs
 
 def encode(data):
     return json.dumps(data,ensure_ascii=True,separators=(',',':'),sort_keys=True).encode()
@@ -18,6 +19,14 @@ def export(root,data,report):
     root=Path(root); root.mkdir(parents=True,exist_ok=True)
     manifest=root/'manifest.json'
     old=json.loads(manifest.read_text()) if manifest.exists() else None
+    def expand(s):
+        if s and 'catalog' in s:
+            raw=(root/s['catalog']['file']).read_bytes()
+            if hashlib.sha256(raw).hexdigest()!=s['catalog']['sha256']: raise ValueError('Invalid catalog')
+            return {**s,'files':json.loads(raw)}
+        return s
+    if old:
+        old['current']=expand(old['current']);old['previous']=expand(old.get('previous'))
     scope={'markets':sorted(data['markets']),'providers':data['providerScope']['selected'],'observedOnly':data['providerScope']['observedOnly'],'includeUnknown':data['providerScope']['includeUnknown']}
     if old and old['scope']!=scope: raise ValueError('Use a separate delivery directory for a different scope')
     active=sum(any(p[0]<=data['asOf']<p[1] for p in e['programs']) for e in data['entries'])
@@ -30,13 +39,18 @@ def export(root,data,report):
     if pool is not None:
         parts['consolidated']=pack_rows(data['consolidated'],pool)
         parts['entries']=pool['feeds']
-        parts.update(objects(pool))
+        packed,lookup=packs(pool)
+        parts.update(packed)
+        parts['lookup']=lookup
         parts['indexes']={k:pool[k] for k in ('national','markets','providers')}
     files={}
     for key,value in parts.items():
         raw=encode(value); digest=hashlib.sha256(raw).hexdigest(); filename=f'{key}-{digest}.json'
         atomic(root/filename,raw)
         files[key]={'file':filename,'bytes':len(raw),'gzipBytes':len(gzip.compress(raw)),'sha256':digest}
+    def catalog(files):
+        raw=encode(files);digest=hashlib.sha256(raw).hexdigest();name=f'catalog-{digest}.json';atomic(root/name,raw)
+        return {'file':name,'sha256':digest,'bytes':len(raw),'gzipBytes':len(gzip.compress(raw))}
     current={'asOf':data['asOf'],'expiresAt':data['asOf']+21600,'sources':ok,'activeFeeds':active,'files':files}
     previous=old['current'] if old and old['current']!=current else old.get('previous') if old else None
     template=Path(__file__).with_name('test-guide.html').read_text(encoding='utf-8')
@@ -47,15 +61,18 @@ def export(root,data,report):
     template=template.replace("const s=node('section','',a),items=selected.programs.filter", "const s=node('section','',a);const loading=node('div','Loading schedule…',s);getSchedule(selected).then(programs=>{if(epoch!==renderEpoch)return;loading.remove();const items=programs.filter")
     template=template.replace("fmt(p[1]),n)}}}for(const i", "fmt(p[1]),n)}}).catch(err=>{if(epoch===renderEpoch)loading.textContent='Schedule unavailable: '+err.message});}}for(const i")
     atomic(root/'index.html',template.encode())
-    new={'schema':1,'scope':scope,'current':current,'previous':previous}
+    def compact(s):
+        return {**{k:v for k,v in s.items() if k not in ('files','catalog')},'catalog':catalog(s['files'])} if s else None
+    new={'schema':1,'scope':scope,'current':compact(current),'previous':compact(previous)}
     atomic(manifest,encode(new))
     # Keep current and previous files; give open readers a six-hour grace period.
     import time
     keep={f['file'] for snap in (current,previous) if snap for f in snap['files'].values()}
+    keep.update(s['catalog']['file'] for s in (new['current'],new['previous']) if s)
     removed=0
     for path in root.glob('*.json'):
         import re
-        if re.fullmatch(r'(metadata|entries|consolidated|schedules|indexes|schedule-[a-f0-9]{64})-[a-f0-9]{64}\.json',path.name) and path.name not in keep and time.time()-path.stat().st_mtime>21600:
+        if re.fullmatch(r'(metadata|entries|consolidated|schedules|indexes|lookup|catalog|pack-[a-f0-9]{64}|schedule-[a-f0-9]{64})-[a-f0-9]{64}\.json',path.name) and path.name not in keep and time.time()-path.stat().st_mtime>21600:
             path.unlink(); removed+=1
-    return {'status':'published-private','activeFeeds':active,'manifestBytes':manifest.stat().st_size,'gzipBytes':sum(x['gzipBytes'] for x in files.values()),'files':files,'retainedBytes':sum(p.stat().st_size for p in root.glob('*.json')),'previousAvailable':bool(previous),'removedFiles':removed,'initialGzipBytes':sum(files[k]['gzipBytes'] for k in ('metadata','consolidated','schedules') if k in files), 'scheduleObjectCount':sum(k.startswith('schedule-') for k in files),'scheduleObjectGzipBytes':sum(v['gzipBytes'] for k,v in files.items() if k.startswith('schedule-')),'sharedScheduleCount':len(pool['schedules']) if pool is not None else None, 'indexGzipBytes':files.get('indexes',{}).get('gzipBytes',0),'diagnosticGzipBytes':files['entries']['gzipBytes']}
+    return {'status':'published-private','activeFeeds':active,'manifestBytes':manifest.stat().st_size,'gzipBytes':sum(x['gzipBytes'] for x in files.values()),'files':files,'retainedBytes':sum(p.stat().st_size for p in root.glob('*.json')),'previousAvailable':bool(previous),'removedFiles':removed,'initialGzipBytes':sum(files[k]['gzipBytes'] for k in ('metadata','consolidated','schedules') if k in files), 'scheduleObjectCount':sum(k.startswith('pack-') for k in files),'packCount':sum(k.startswith('pack-') for k in files),'catalogGzipBytes':new['current']['catalog']['gzipBytes'],'lookupGzipBytes':files.get('lookup',{}).get('gzipBytes',0),'scheduleObjectGzipBytes':sum(v['gzipBytes'] for k,v in files.items() if k.startswith('pack-')),'sharedScheduleCount':len(pool['schedules']) if pool is not None else None, 'indexGzipBytes':files.get('indexes',{}).get('gzipBytes',0),'diagnosticGzipBytes':files['entries']['gzipBytes']}
 
