@@ -17,3 +17,22 @@ class PublicationTest(unittest.TestCase):
    root=Path(tmp)/'assets'; export(root,data,{'sources':[{'id':SOURCE,'status':'ok'}]}); validate(root)
    second=Path(tmp)/'next'; restore(second,lambda n:(root/n).read_bytes()); data['asOf']+=1; export(second,data,{'sources':[{'id':SOURCE,'status':'ok'}]}); self.assertIsNotNone(validate(second)['previous'])
    with self.assertRaises(ValueError): make_data(p,{'id':SOURCE},now+86400)
+ def test_multi_source(self):
+  from publication import collect,ALLOWED
+  from datetime import datetime,timezone
+  import gzip
+  now=1797300000
+  fmt=lambda t:datetime.fromtimestamp(t,timezone.utc).strftime('%Y%m%d%H%M%S +0000')
+  sources=eligible(json.loads(Path('sources.json').read_text()))
+  self.assertEqual({s['id'] for s in sources},ALLOWED)
+  with tempfile.TemporaryDirectory() as tmp:
+   paths={}
+   for s in sources:
+    sid=s['id']; fid='action.starlite' if sid==SOURCE else sid+'.test'; p=Path(tmp)/sid; paths[sid]=p
+    xml='<tv><channel id="'+fid+'"><display-name>'+sid+'</display-name></channel>'+''.join(f'<programme channel="{fid}" start="{fmt(now-60+i*3600)}" stop="{fmt(now-60+(i+1)*3600)}"><title>Test {i}</title></programme>' for i in range(8))+'</tv>'
+    p.write_bytes(xml.encode() if sid==SOURCE else gzip.compress(xml.encode()))
+   data=collect(sources,paths,now); self.assertEqual(len(data['entries']),6)
+   self.assertEqual(len(data['attribution']),6)
+   root=Path(tmp)/'assets'; export(root,data,{'sources':[{'id':s['id'],'status':'ok'} for s in sources]}); validate(root)
+   second=Path(tmp)/'next'; restore(second,lambda n:(root/n).read_bytes()); data['asOf']+=1; export(second,data,{'sources':[{'id':s['id'],'status':'ok'} for s in sources]}); self.assertIsNotNone(validate(second)['previous'])
+   with self.assertRaises(ValueError): collect(sources,paths,now+86400)

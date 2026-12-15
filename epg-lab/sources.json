@@ -54,10 +54,11 @@
     "priority": 100,
     "enabled": true,
     "upstreamGroup": "epgshare01",
-    "productionStatus": "pending review",
+    "productionStatus": "conditional",
     "termsReference": "https://github.com/vcicio/US-EPG",
-    "permissionNotes": "Candidate URL; upstream terms unresolved.",
-    "reviewStatus": "Prior discussion; current terms not independently rechecked in this build"
+    "permissionNotes": "Conditional inclusion per agreed policy; underlying public display rights not established.",
+    "reviewStatus": "Prior discussion; current terms not independently rechecked in this build",
+    "publicationEnabled": true
   },
   {
     "id": "epgshare-locals",
@@ -84,10 +85,11 @@
     "priority": 80,
     "enabled": false,
     "upstreamGroup": "epgshare01",
-    "productionStatus": "pending review",
+    "productionStatus": "conditional",
     "termsReference": "https://epgshare01.online",
-    "permissionNotes": "Deferred pending source review.",
-    "reviewStatus": "Prior discussion; current terms not independently rechecked in this build"
+    "permissionNotes": "Conditional inclusion per agreed policy; underlying public display rights not established.",
+    "reviewStatus": "Prior discussion; current terms not independently rechecked in this build",
+    "publicationEnabled": true
   },
   {
     "id": "open-epg-us-1",
@@ -264,10 +266,11 @@
     "priority": 60,
     "enabled": true,
     "upstreamGroup": "unknown",
-    "productionStatus": "pending review",
+    "productionStatus": "conditional",
     "termsReference": "https://github.com/matthuisman/i.mjh.nz",
-    "permissionNotes": "Candidate URL; provider-specific identities require review; no stream playlists retrieved.",
-    "reviewStatus": "Prior discussion; current terms not independently rechecked in this build"
+    "permissionNotes": "Conditional inclusion per agreed policy; underlying public display rights not established.",
+    "reviewStatus": "Prior discussion; current terms not independently rechecked in this build",
+    "publicationEnabled": true
   },
   {
     "id": "mjh-plex",
@@ -279,10 +282,11 @@
     "priority": 60,
     "enabled": true,
     "upstreamGroup": "unknown",
-    "productionStatus": "pending review",
+    "productionStatus": "conditional",
     "termsReference": "https://github.com/matthuisman/i.mjh.nz",
-    "permissionNotes": "Candidate URL; provider-specific identities require review; no stream playlists retrieved.",
-    "reviewStatus": "Prior discussion; current terms not independently rechecked in this build"
+    "permissionNotes": "Conditional inclusion per agreed policy; underlying public display rights not established.",
+    "reviewStatus": "Prior discussion; current terms not independently rechecked in this build",
+    "publicationEnabled": true
   },
   {
     "id": "mjh-samsungtvplus",
@@ -294,10 +298,11 @@
     "priority": 60,
     "enabled": true,
     "upstreamGroup": "unknown",
-    "productionStatus": "pending review",
+    "productionStatus": "conditional",
     "termsReference": "https://github.com/matthuisman/i.mjh.nz",
-    "permissionNotes": "Candidate URL; provider-specific identities require review; no stream playlists retrieved.",
-    "reviewStatus": "Prior discussion; current terms not independently rechecked in this build"
+    "permissionNotes": "Conditional inclusion per agreed policy; underlying public display rights not established.",
+    "reviewStatus": "Prior discussion; current terms not independently rechecked in this build",
+    "publicationEnabled": true
   },
   {
     "id": "mjh-roku",

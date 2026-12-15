@@ -1,19 +1,22 @@
 """Publication-only staging path. Private validation remains unchanged."""
-import json, re, subprocess, sys, tempfile, time
+import json, re, subprocess, sys, tempfile, time, html
 from pathlib import Path
 from staging_lifecycle import fetch, verify, LIMIT
 from delivery import export
 from testguide import bundle
 from aggregate import parse
-from directory import stable
+from directory import stable, build
 from regional import MARKETS
 
 SOURCE='starlite-tv'
 URL='https://starlitetv.com/api/feeds/xmltv.xml?hours=72'
 TERMS='https://starlitetv.com/developers'
 
+CONDITIONAL={"us-epg-ut","epgshare-us","mjh-plutotv","mjh-plex","mjh-samsungtvplus"}
+ALLOWED=CONDITIONAL|{SOURCE}
+
 def eligible(sources):
-    return [s for s in sources if s['id']==SOURCE and s['url']==URL and s.get('enabled') and s.get('productionStatus')=='approved' and s.get('termsReference')==TERMS]
+    return [s for s in sources if (s['id']==SOURCE and s['url']==URL and s.get('enabled') and s.get('productionStatus')=='approved' and s.get('termsReference')==TERMS) or (s['id'] in CONDITIONAL and s.get('publicationEnabled') is True and s.get('productionStatus')=='conditional')]
 
 def asset(root,d,read):
     n=d['file']
@@ -25,7 +28,7 @@ def restore(root,read=fetch):
     m=json.loads(read('manifest.json')); s=m['current']
     if m['schema']!=1: raise ValueError('Unsupported manifest')
     if s['sources']==['synthetic']: return None # deliberate one-time transition; never mix test data into live guide
-    if s['sources']!=[SOURCE]: raise ValueError('Unexpected source')
+    if not s['sources'] or not set(s['sources'])<=ALLOWED: raise ValueError('Unexpected source')
     for d in json.loads(asset(root,s['catalog'],read)).values(): asset(root,d,read)
     m['previous']=None; (root/'manifest.json').write_text(json.dumps(m)); return s
 
@@ -50,24 +53,52 @@ def validate(root,read=None):
     if m['schema']!=1 or not m['current']: raise ValueError('Invalid manifest')
     for s in (m['current'],m.get('previous')):
         if not s: continue
-        if s['sources']!=[SOURCE] or not s['activeFeeds']: raise ValueError('Unapproved snapshot')
+        if not s['sources'] or not set(s['sources'])<=ALLOWED or not s['activeFeeds']: raise ValueError('Unapproved snapshot')
         for d in json.loads(verify(read(s['catalog']['file']),s['catalog'])).values(): verify(read(d['file']),d)
     return m
 
+def collect(sources, paths, now):
+    schedules={}; stats=[]; official=None
+    channels=json.loads(Path('channels.json').read_text())
+    mappings=json.loads(Path('mappings.json').read_text())
+    for source in sources:
+        sid=source['id']
+        if sid==SOURCE:
+            official=make_data(paths[sid],source,now)
+            continue
+        _,m=parse(paths[sid],channels,now,now+48*3600,mappings.get(sid,{}),source,schedules)
+        active=sum(x['current'] for x in m['variantCoverage'])
+        if not active: raise ValueError('No current programming: '+sid)
+        print(sid, 'current feeds:',active,'invalid records:',m['invalid'])
+        stats.append(dict(m,id=sid,status='ok'))
+    report={'sources':stats,'asOf':now}
+    report['candidateDirectory'],report['verificationRegister']=build(report,channels,{})
+    data=bundle(report,schedules,sources)
+    # Do not expose the private review register in public assets.
+    data['register']={'entries':[]}
+    if official:
+        for key in ('entries','consolidated'): data[key].extend(official[key])
+    data['attribution']=[{'name':s['provider'],'url':s['website'],'status':s['productionStatus'],'upstream':s.get('upstreamGroup')} for s in sources]
+    return data
+
 def prepare(root):
     sources=eligible(json.loads(Path('sources.json').read_text()))
-    if len(sources)!=1: raise ValueError('No approved publication source')
+    if {s['id'] for s in sources}!=ALLOWED: raise ValueError('Publication source configuration incomplete')
     old=restore(root)
     with tempfile.TemporaryDirectory() as tmp:
-        path=Path(tmp)/'feed.xml'
-        subprocess.run(['curl','--fail','--silent','--show-error','--max-time','90','--max-filesize',str(LIMIT),'--output',str(path),URL],check=True)
-        data=make_data(path,sources[0],int(time.time()))
-    if old and (data['asOf']<=old['asOf'] or len(data['entries'])<old['activeFeeds']): raise ValueError('Older or reduced coverage; retain existing publication')
-    result=export(root,data,{'sources':[{'id':SOURCE,'status':'ok'}]})
+        paths={}
+        for source in sources:
+            path=Path(tmp)/source['id']; paths[source['id']]=path
+            subprocess.run(['curl','--fail','--silent','--show-error','--location','--max-redirs','3','--proto','=https','--proto-redir','=https','--max-time','120','--max-filesize',str(256*1024*1024),'--output',str(path),source['url']],check=True)
+        data=collect(sources,paths,int(time.time()))
+    active=sum(any(p[0]<=data['asOf']<p[1] for p in e['programs']) for e in data['entries'])
+    if old and (data['asOf']<=old['asOf'] or active<old['activeFeeds']): raise ValueError('Older or reduced coverage; retain existing publication')
+    result=export(root,data,{'sources':[{'id':s['id'],'status':'ok'} for s in sources]})
     if result['status']!='published-private': raise ValueError('Publication rejected')
-    html=root/'index.html'; html.write_text(html.read_text().replace('UnityGuide · Private EPG lab','UnityGuide · Live programming staging').replace('<header>','<p>Schedule data: <a style="color:#8edac5" href="https://starlitetv.com">Starlite TV</a> · <a style="color:#8edac5" href="https://starlitetv.com/developers">Feed documentation</a></p><header>',1),encoding='utf-8')
+    links=' · '.join('<a style="color:#8edac5" href="'+html.escape(url,quote=True)+'">'+html.escape(name)+'</a>' for name,url in sorted({(s['provider'],s['website']) for s in sources}))
+    page=root/'index.html'; page.write_text(page.read_text().replace('Private EPG lab','Live programming staging').replace('<header>','<p>Schedule data: '+links+' · US-EPG upstream: EPGShare01. Conditional sources: public display rights not independently established.</p><header>',1),encoding='utf-8')
     (root/'_headers').write_text('/*\n  Access-Control-Allow-Origin: https://unityguide.dlgustafson1.workers.dev\n  X-Content-Type-Options: nosniff\n  Cache-Control: no-cache\n')
-    validate(root); print('Publication ready:',len(data['entries']),'channels')
+    validate(root); print('Publication ready:',active,'current feeds; sources:',len(sources))
 
 if __name__=='__main__':
     root=Path('staging-assets')
