@@ -93,6 +93,7 @@ def prepare(root):
         data=collect(sources,paths,int(time.time()))
     active=sum(any(p[0]<=data['asOf']<p[1] for p in e['programs']) for e in data['entries'])
     if old and (data['asOf']<=old['asOf'] or active<old['activeFeeds']): raise ValueError('Older or reduced coverage; retain existing publication')
+    data['publicationIntervalSeconds']=21600
     result=export(root,data,{'sources':[{'id':s['id'],'status':'ok'} for s in sources]})
     if result['status']!='published-private': raise ValueError('Publication rejected')
     links=' · '.join('<a style="color:#8edac5" href="'+html.escape(url,quote=True)+'">'+html.escape(name)+'</a>' for name,url in sorted({(s['provider'],s['website']) for s in sources}))
