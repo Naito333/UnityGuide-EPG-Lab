@@ -1,6 +1,8 @@
-name: EPG real programming staging (manual only)
+name: EPG real programming staging
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
 permissions:
   contents: read
 concurrency:
@@ -24,3 +26,14 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --yes wrangler@4 deploy --config wrangler.staging.jsonc --name unityguide-epg-staging
       - run: python3 publication.py verify
+      - name: Publication status
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ "$JOB_STATUS" = success ]; then
+            echo '### Programming publication verified' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo '### Publication did not complete successfully' >> "$GITHUB_STEP_SUMMARY"
+            echo 'Inspect the failed step. Pre-deployment failures leave the previous deployment untouched; a post-deployment verification failure requires checking the live manifest.' >> "$GITHUB_STEP_SUMMARY"
+          fi
