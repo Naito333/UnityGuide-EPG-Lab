@@ -3,6 +3,7 @@ import json,gzip
 from pathlib import Path
 from directory import stable
 from consolidation import consolidate, metrics
+from regional import classify, MARKETS
 
 def bundle(report, schedules, sources):
     meta={s['id']:s for s in sources}
@@ -10,8 +11,8 @@ def bundle(report, schedules, sources):
     for e in report['candidateDirectory']['entries']:
         items=schedules.get(e['id'],())
         s=meta[e['source']]
-        entries.append({**e,'market':s.get('coverage','Unknown'),'country':s.get('country','Unknown'),'category':'FAST' if e.get('platform') else 'Unclassified','programs':sorted(items)})
-    return {'asOf':report['asOf'],'entries':consolidate(entries,False),'consolidated':consolidate(entries,now=report['asOf']),'register':report['verificationRegister'],'verified':False}
+        entries.append({**e,**classify(e),'market':s.get('coverage','Unknown'),'country':s.get('country','Unknown'),'category':'FAST' if e.get('platform') else 'Unclassified','programs':sorted(items)})
+    return {'asOf':report['asOf'],'entries':consolidate(entries,False),'consolidated':consolidate(entries,now=report['asOf']),'register':report['verificationRegister'],'verified':False,'markets':MARKETS}
 
 def write_guide(path, data):
     # JSON is embedded as inert text; escape HTML delimiters to prevent injection.

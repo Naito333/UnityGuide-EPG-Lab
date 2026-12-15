@@ -68,7 +68,7 @@ def consolidate(entries, combine=True, now=None):
                 if all(schedule_agrees(e['programs'],f['programs']) for f in group): group.append(e); break
             else: clusters.append([e])
         for group in clusters:
-            output.append(row(group[0]['name'],group,'observed schedule candidate') if len(group)>1 else group[0])
+            output.append(row(re.sub(r'\s*\((?:plex|pluto(?: tv)?|tubi|samsung(?: tv plus)?|roku)\)\s*$', '', group[0]['name'], flags=re.I),group,'observed schedule candidate') if len(group)>1 else group[0])
     return output
 
 def metrics(entries,rows):
