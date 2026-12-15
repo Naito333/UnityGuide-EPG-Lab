@@ -6,7 +6,7 @@ from regional import MARKETS
 
 def build(root):
     root=Path(root)
-    if root.exists(): raise ValueError('Staging output must be a fresh directory')
+    if root.exists() and not (root/'manifest.json').is_file(): raise ValueError('Existing output must contain a restored manifest')
     now=int(time.time()); start=now-now%1800
     entries=[]
     for i in range(86):
@@ -17,7 +17,7 @@ def build(root):
     data=dict(asOf=now,markets={m:MARKETS[m] for m in ['Salt Lake City','New York City']},providerScope=dict(selected=None,observedOnly=False,includeUnknown=False),providerLabels={'plex':'Plex (test)','pluto':'Pluto TV (test)'},entries=entries,consolidated=entries,register={'entries':[]},verified=False,marketCoverage={m:dict(expected=3,identified=3,current=3) for m in ['Salt Lake City','New York City']})
     result=export(root,data,{'sources':[{'id':'synthetic','status':'ok'}]})
     assert result['status']=='published-private'
-    html=root/'index.html'; html.write_text(html.read_text().replace('UnityGuide · Private EPG lab','UnityGuide · V22 STAGING — SYNTHETIC DATA ONLY').replace('UnityGuide | Private EPG lab','UnityGuide | Synthetic staging'),encoding='utf-8')
+    html=root/'index.html'; html.write_text(html.read_text().replace('UnityGuide · Private EPG lab','UnityGuide · V23 STAGING — SYNTHETIC DATA ONLY').replace('UnityGuide | Private EPG lab','UnityGuide | Synthetic staging'),encoding='utf-8')
     (root/'_headers').write_text('/*\n  Access-Control-Allow-Origin: https://unityguide.dlgustafson1.workers.dev\n  X-Content-Type-Options: nosniff\n/manifest.json\n  Cache-Control: no-cache\n/index.html\n  Cache-Control: no-cache\n/*.json\n  Cache-Control: public, max-age=0, must-revalidate\n',encoding='utf-8')
     files=list(root.iterdir()); assert len(files)<=20000 and all(p.is_file() and p.stat().st_size<=25*1024*1024 for p in files)
     manifest=json.loads((root/'manifest.json').read_text()); assert manifest['current']['sources']==['synthetic']
