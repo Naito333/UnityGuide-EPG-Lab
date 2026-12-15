@@ -1,0 +1,2 @@
+# V22 synthetic staging
+Manual workflow only. No upstream collection, production deployment, or paid bindings. The fixture uses V21 export with invented channels and schedules. It expires after six hours; rerun manually only when necessary. Each run starts fresh, so cloud previous-snapshot persistence is not tested. Wrangler major version 4 is selected; exact minor version is not pinned. Keep credentials in repository secrets and restrict repository write access. The token is account-wide; the workflow target is explicitly staging.
