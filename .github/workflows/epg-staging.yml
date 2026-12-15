@@ -1,6 +1,11 @@
 name: EPG staging deployment (manual only)
 on:
   workflow_dispatch:
+    inputs:
+      simulate_failure:
+        description: Reject a corrupted candidate without deploying
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -17,13 +22,16 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: python3 -m unittest -v
-      - run: python3 staging_fixture.py staging-assets
+      - run: python3 staging_lifecycle.py prepare
+      - name: Simulate validation failure
+        if: inputs.simulate_failure
+        run: python3 staging_lifecycle.py failure
       - name: Deploy synthetic static assets
+        if: ${{ !inputs.simulate_failure }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --yes wrangler@4 deploy --config wrangler.staging.jsonc --name unityguide-epg-staging
-      - name: Check public manifest
-        run: |
-          curl --fail --silent --show-error --retry 5 --retry-all-errors https://unityguide-epg-staging.dlgustafson1.workers.dev/manifest.json -o /tmp/staging-manifest.json
-          python3 -c "import json; assert json.load(open('/tmp/staging-manifest.json'))['current']['sources']==['synthetic']"
+      - name: Verify both published snapshots
+        if: ${{ !inputs.simulate_failure }}
+        run: python3 staging_lifecycle.py verify
