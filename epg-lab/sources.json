@@ -339,10 +339,10 @@
     "priority": 60,
     "enabled": true,
     "upstreamGroup": "unknown",
-    "productionStatus": "pending review",
-    "termsReference": "https://starlitetv.com",
-    "permissionNotes": "Previously reported guide integration permission with attribution; verify current terms before publication.",
-    "reviewStatus": "Prior discussion; current terms not independently rechecked in this build"
+    "productionStatus": "approved",
+    "termsReference": "https://starlitetv.com/developers",
+    "permissionNotes": "Guide display permitted with linked Starlite TV attribution; link to provider watch page, no video embedding or redistribution.",
+    "reviewStatus": "Developer documentation and terms reviewed 2026-12-14"
   },
   {
     "id": "epgpw-us",
