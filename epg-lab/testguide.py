@@ -2,7 +2,7 @@
 import json,gzip
 from pathlib import Path
 from directory import stable
-from consolidation import consolidate
+from consolidation import consolidate, metrics
 
 def bundle(report, schedules, sources):
     meta={s['id']:s for s in sources}
@@ -18,4 +18,4 @@ def write_guide(path, data):
     encoded=json.dumps(data,ensure_ascii=True,separators=(',',':')).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
     template=Path(__file__).with_name('test-guide.html').read_text(encoding="utf-8")
     Path(path).write_text(template.replace('/*DATA*/',encoded),encoding='utf-8')
-    return {'feeds':len(data['entries']),'programs':sum(len(e['programs']) for e in data['entries']),'gzipBytes':len(gzip.compress(encoded.encode()))}
+    return {**metrics(data['entries'],data['consolidated']),'feeds':len(data['entries']),'programs':sum(len(e['programs']) for e in data['entries']),'gzipBytes':len(gzip.compress(encoded.encode()))}
