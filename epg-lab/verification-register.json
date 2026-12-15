@@ -8,9 +8,9 @@
         "source:epgtalk-us",
         "source:us-epg-ut"
       ],
-      "occurrences": 42,
+      "occurrences": 56,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
+      "lastDetected": 1797295550,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -25,9 +25,9 @@
         "source:epgtalk-us",
         "source:us-epg-ut"
       ],
-      "occurrences": 34,
+      "occurrences": 40,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
+      "lastDetected": 1797295550,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -41,9 +41,9 @@
       "feeds": [
         "e2e6a6cd7a8060da140a1fe2"
       ],
-      "occurrences": 2,
+      "occurrences": 3,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
+      "lastDetected": 1797295550,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -57,9 +57,9 @@
       "feeds": [
         "cc1798aa8805e032afb53cf8"
       ],
-      "occurrences": 2,
+      "occurrences": 3,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
+      "lastDetected": 1797295550,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -73,9 +73,9 @@
       "feeds": [
         "17d26ef3895b0490cfc059f9"
       ],
-      "occurrences": 2,
+      "occurrences": 3,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
+      "lastDetected": 1797295550,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -89,9 +89,329 @@
       "feeds": [
         "ad4703aafa22c0ff2d96bc17"
       ],
-      "occurrences": 2,
+      "occurrences": 3,
       "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
+      "lastDetected": 1797295550,
+      "status": "Pending",
+      "notes": "",
+      "resolution": "",
+      "history": [],
+      "active": true
+    },
+    {
+      "id": "24c3bb60e1b4a7022a2095c9",
+      "kind": "identity",
+      "group": "target:nat-82",
+      "feeds": [
+        "57a3d41f7831a87eb18ed4dd"
+      ],
+      "occurrences": 3,
+      "firstDetected": 1797053076,
+      "lastDetected": 1797295550,
+      "status": "Pending",
+      "notes": "",
+      "resolution": "",
+      "history": [],
+      "active": true
+    },
+    {
+      "id": "2d95e668e7b39f3c8620caa2",
+      "kind": "identity",
+      "group": "target:nat-62",
+      "feeds": [
+        "efb3f1a89131243ca90155da"
+      ],
+      "occurrences": 3,
+      "firstDetected": 1797053076,
+      "lastDetected": 1797295550,
+      "status": "Pending",
+      "notes": "",
+      "resolution": "",
+      "history": [],
+      "active": true
+    },
+    {
+      "id": "3465becd9a611d9efce1a790",
+      "kind": "identity",
+      "group": "target:nat-99",
+      "feeds": [
+        "f8ee162f4ddc447f4dd0ec15"
+      ],
+      "occurrences": 3,
+      "firstDetected": 1797053076,
+      "lastDetected": 1797295550,
+      "status": "Pending",
+      "notes": "",
+      "resolution": "",
+      "history": [],
+      "active": true
+    },
+    {
+      "id": "3845819c9b79352f404f1e00",
+      "kind": "identity",
+      "group": "target:nat-99",
+      "feeds": [
+        "d6db84678c0b76b9281d4072"
+      ],
+      "occurrences": 3,
+      "firstDetected": 1797053076,
+      "lastDetected": 1797295550,
+      "status": "Pending",
+      "notes": "",
+      "resolution": "",
+      "history": [],
+      "active": true
+    },
+    {
+      "id": "47dd119586080e06c0e8da7d",
+      "kind": "identity",
+      "group": "target:local-SLC-4",
+      "feeds": [
+        "87d213b5c7170f464da6b4a6"
+      ],
+      "occurrences": 3,
+      "firstDetected": 1797053076,
+      "lastDetected": 1797295550,
+      "status": "Pending",
+      "notes": "",
+      "resolution": "",
+      "history": [],
+      "active": true
+    },
+    {
+      "id": "6083cc6be28033470529896b",
+      "kind": "identity",
+      "group": "target:nat-82",
+      "feeds": [
+        "b8654ff39a18f01b9dbb3293"
+      ],
+      "occurrences": 3,
+      "firstDetected": 1797053076,
+      "lastDetected": 1797295550,
+      "status": "Pending",
+      "notes": "",
+      "resolution": "",
+      "history": [],
+      "active": true
+    },
+    {
+      "id": "65f6749fbc41da0b6bb4225b",
+      "kind": "identity",
+      "group": "target:nat-62",
+      "feeds": [
+        "2c5cbfc9c84d3a65a99bc4a8"
+      ],
+      "occurrences": 3,
+      "firstDetected": 1797053076,
+      "lastDetected": 1797295550,
+      "status": "Pending",
+      "notes": "",
+      "resolution": "",
+      "history": [],
+      "active": true
+    },
+    {
+      "id": "6831e7167db0d73576fe446e",
+      "kind": "identity",
+      "group": "target:nat-49",
+      "feeds": [
+        "118b41f053e4adb8e61ba0f8"
+      ],
+      "occurrences": 3,
+      "firstDetected": 1797053076,
+      "lastDetected": 1797295550,
+      "status": "Pending",
+      "notes": "",
+      "resolution": "",
+      "history": [],
+      "active": true
+    },
+    {
+      "id": "68e5772be836ae65d6d9b537",
+      "kind": "identity",
+      "group": "target:nat-82",
+      "feeds": [
+        "58d980f124f6dd04bcdd041e"
+      ],
+      "occurrences": 3,
+      "firstDetected": 1797053076,
+      "lastDetected": 1797295550,
+      "status": "Pending",
+      "notes": "",
+      "resolution": "",
+      "history": [],
+      "active": true
+    },
+    {
+      "id": "6cfb1236e412bd33d89bc7ca",
+      "kind": "identity",
+      "group": "target:nat-76",
+      "feeds": [
+        "3fafcfcb578bc2d140333f40"
+      ],
+      "occurrences": 3,
+      "firstDetected": 1797053076,
+      "lastDetected": 1797295550,
+      "status": "Pending",
+      "notes": "",
+      "resolution": "",
+      "history": [],
+      "active": true
+    },
+    {
+      "id": "6e3299d2c3038c129436294c",
+      "kind": "identity",
+      "group": "target:nat-82",
+      "feeds": [
+        "230ba3f74acaef5aedc9084a"
+      ],
+      "occurrences": 3,
+      "firstDetected": 1797053076,
+      "lastDetected": 1797295550,
+      "status": "Pending",
+      "notes": "",
+      "resolution": "",
+      "history": [],
+      "active": true
+    },
+    {
+      "id": "7618e3eeb684928c265f5c7f",
+      "kind": "identity",
+      "group": "target:nat-82",
+      "feeds": [
+        "771b8fda4e9e4232168bfca8"
+      ],
+      "occurrences": 3,
+      "firstDetected": 1797053076,
+      "lastDetected": 1797295550,
+      "status": "Pending",
+      "notes": "",
+      "resolution": "",
+      "history": [],
+      "active": true
+    },
+    {
+      "id": "923d5fdab322931da0b0b78b",
+      "kind": "identity",
+      "group": "target:nat-82",
+      "feeds": [
+        "f47dffb3bf38fb4199b459b7"
+      ],
+      "occurrences": 3,
+      "firstDetected": 1797053076,
+      "lastDetected": 1797295550,
+      "status": "Pending",
+      "notes": "",
+      "resolution": "",
+      "history": [],
+      "active": true
+    },
+    {
+      "id": "92909b2245a3b5197c10f8e4",
+      "kind": "identity",
+      "group": "target:nat-12",
+      "feeds": [
+        "045c2008718683973a77a4c2"
+      ],
+      "occurrences": 3,
+      "firstDetected": 1797053076,
+      "lastDetected": 1797295550,
+      "status": "Pending",
+      "notes": "",
+      "resolution": "",
+      "history": [],
+      "active": true
+    },
+    {
+      "id": "9f7a680effe89c490d868873",
+      "kind": "identity",
+      "group": "target:nat-63",
+      "feeds": [
+        "19c24d0e308930f7e27b977b"
+      ],
+      "occurrences": 3,
+      "firstDetected": 1797053076,
+      "lastDetected": 1797295550,
+      "status": "Pending",
+      "notes": "",
+      "resolution": "",
+      "history": [],
+      "active": true
+    },
+    {
+      "id": "b812e8c3b94fdbfcda89f65c",
+      "kind": "identity",
+      "group": "target:nat-99",
+      "feeds": [
+        "9be481b2e6dead51df5e014a"
+      ],
+      "occurrences": 3,
+      "firstDetected": 1797053076,
+      "lastDetected": 1797295550,
+      "status": "Pending",
+      "notes": "",
+      "resolution": "",
+      "history": [],
+      "active": true
+    },
+    {
+      "id": "c52351151ef242a9c51e10db",
+      "kind": "identity",
+      "group": "target:nat-62",
+      "feeds": [
+        "eb85af7f26d8d0403141b358"
+      ],
+      "occurrences": 3,
+      "firstDetected": 1797053076,
+      "lastDetected": 1797295550,
+      "status": "Pending",
+      "notes": "",
+      "resolution": "",
+      "history": [],
+      "active": true
+    },
+    {
+      "id": "cabd5ac1e9f0a689566623df",
+      "kind": "identity",
+      "group": "target:nat-99",
+      "feeds": [
+        "750fa48131133d0ed13d6595"
+      ],
+      "occurrences": 3,
+      "firstDetected": 1797053076,
+      "lastDetected": 1797295550,
+      "status": "Pending",
+      "notes": "",
+      "resolution": "",
+      "history": [],
+      "active": true
+    },
+    {
+      "id": "e47fe0900c2e98f694fe2db9",
+      "kind": "identity",
+      "group": "target:nat-76",
+      "feeds": [
+        "df9dff6061c1b215c7a8495a"
+      ],
+      "occurrences": 3,
+      "firstDetected": 1797053076,
+      "lastDetected": 1797295550,
+      "status": "Pending",
+      "notes": "",
+      "resolution": "",
+      "history": [],
+      "active": true
+    },
+    {
+      "id": "e873ae61a60b45798778afb0",
+      "kind": "identity",
+      "group": "target:nat-62",
+      "feeds": [
+        "7b7b3294759cd747ccd18c06"
+      ],
+      "occurrences": 3,
+      "firstDetected": 1797053076,
+      "lastDetected": 1797295550,
       "status": "Pending",
       "notes": "",
       "resolution": "",
@@ -113,327 +433,77 @@
       "notes": "",
       "resolution": "",
       "history": [],
-      "active": true
+      "active": false
     },
     {
-      "id": "24c3bb60e1b4a7022a2095c9",
-      "kind": "identity",
-      "group": "target:nat-82",
-      "feeds": [
-        "57a3d41f7831a87eb18ed4dd"
-      ],
-      "occurrences": 2,
-      "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
+      "id": "af66af62b083bc6f048eea3f",
+      "kind": "schedule discrepancy",
+      "group": "name:discovery turbo tv",
+      "feeds": [],
+      "occurrences": 1,
+      "firstDetected": 1797295550,
+      "lastDetected": 1797295550,
       "status": "Pending",
-      "notes": "",
+      "notes": "Dec 14: Samsung-labelled sources disagree; preserve both schedules pending provider verification.",
       "resolution": "",
       "history": [],
-      "active": true
+      "active": false
     },
     {
-      "id": "2d95e668e7b39f3c8620caa2",
-      "kind": "identity",
-      "group": "target:nat-62",
-      "feeds": [
-        "efb3f1a89131243ca90155da"
-      ],
-      "occurrences": 2,
-      "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
+      "id": "62207b1e1cfaf73e089b9d82",
+      "kind": "coverage",
+      "group": "name:stargate",
+      "feeds": [],
+      "occurrences": 1,
+      "firstDetected": 1797295550,
+      "lastDetected": 1797295550,
       "status": "Pending",
-      "notes": "",
+      "notes": "Dec 14: Plex and Pluto observed independent programming; Plex schedule later absent.",
       "resolution": "",
       "history": [],
-      "active": true
+      "active": false
     },
     {
-      "id": "3465becd9a611d9efce1a790",
-      "kind": "identity",
-      "group": "target:nat-99",
-      "feeds": [
-        "f8ee162f4ddc447f4dd0ec15"
-      ],
-      "occurrences": 2,
-      "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
+      "id": "6c42c0bab498a9ba84023448",
+      "kind": "consolidation",
+      "group": "name:buzzr",
+      "feeds": [],
+      "occurrences": 1,
+      "firstDetected": 1797295550,
+      "lastDetected": 1797295550,
       "status": "Pending",
-      "notes": "",
+      "notes": "Dec 14: eight visible feeds agree; Plex and Pluto channel availability observed; Pluto direct URL not verified.",
       "resolution": "",
       "history": [],
-      "active": true
+      "active": false
     },
     {
-      "id": "3845819c9b79352f404f1e00",
-      "kind": "identity",
-      "group": "target:nat-99",
-      "feeds": [
-        "d6db84678c0b76b9281d4072"
-      ],
-      "occurrences": 2,
-      "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
+      "id": "00d5fdc0324c370d7af2f2e5",
+      "kind": "regional mapping",
+      "group": "name:national geographic",
+      "feeds": [],
+      "occurrences": 1,
+      "firstDetected": 1797295550,
+      "lastDetected": 1797295550,
       "status": "Pending",
-      "notes": "",
+      "notes": "Dec 14: available national feed differed from YouTube TV schedule.",
       "resolution": "",
       "history": [],
-      "active": true
+      "active": false
     },
     {
-      "id": "47dd119586080e06c0e8da7d",
-      "kind": "identity",
-      "group": "target:local-SLC-4",
-      "feeds": [
-        "87d213b5c7170f464da6b4a6"
-      ],
-      "occurrences": 2,
-      "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
+      "id": "0893d8ecf0550dd420a8afb4",
+      "kind": "regional mapping",
+      "group": "name:discovery channel",
+      "feeds": [],
+      "occurrences": 1,
+      "firstDetected": 1797295550,
+      "lastDetected": 1797295550,
       "status": "Pending",
-      "notes": "",
+      "notes": "Dec 14: Pacific feed matched observed YouTube TV schedule; do not generalize to other markets.",
       "resolution": "",
       "history": [],
-      "active": true
-    },
-    {
-      "id": "6083cc6be28033470529896b",
-      "kind": "identity",
-      "group": "target:nat-82",
-      "feeds": [
-        "b8654ff39a18f01b9dbb3293"
-      ],
-      "occurrences": 2,
-      "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
-      "status": "Pending",
-      "notes": "",
-      "resolution": "",
-      "history": [],
-      "active": true
-    },
-    {
-      "id": "65f6749fbc41da0b6bb4225b",
-      "kind": "identity",
-      "group": "target:nat-62",
-      "feeds": [
-        "2c5cbfc9c84d3a65a99bc4a8"
-      ],
-      "occurrences": 2,
-      "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
-      "status": "Pending",
-      "notes": "",
-      "resolution": "",
-      "history": [],
-      "active": true
-    },
-    {
-      "id": "6831e7167db0d73576fe446e",
-      "kind": "identity",
-      "group": "target:nat-49",
-      "feeds": [
-        "118b41f053e4adb8e61ba0f8"
-      ],
-      "occurrences": 2,
-      "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
-      "status": "Pending",
-      "notes": "",
-      "resolution": "",
-      "history": [],
-      "active": true
-    },
-    {
-      "id": "68e5772be836ae65d6d9b537",
-      "kind": "identity",
-      "group": "target:nat-82",
-      "feeds": [
-        "58d980f124f6dd04bcdd041e"
-      ],
-      "occurrences": 2,
-      "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
-      "status": "Pending",
-      "notes": "",
-      "resolution": "",
-      "history": [],
-      "active": true
-    },
-    {
-      "id": "6cfb1236e412bd33d89bc7ca",
-      "kind": "identity",
-      "group": "target:nat-76",
-      "feeds": [
-        "3fafcfcb578bc2d140333f40"
-      ],
-      "occurrences": 2,
-      "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
-      "status": "Pending",
-      "notes": "",
-      "resolution": "",
-      "history": [],
-      "active": true
-    },
-    {
-      "id": "6e3299d2c3038c129436294c",
-      "kind": "identity",
-      "group": "target:nat-82",
-      "feeds": [
-        "230ba3f74acaef5aedc9084a"
-      ],
-      "occurrences": 2,
-      "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
-      "status": "Pending",
-      "notes": "",
-      "resolution": "",
-      "history": [],
-      "active": true
-    },
-    {
-      "id": "7618e3eeb684928c265f5c7f",
-      "kind": "identity",
-      "group": "target:nat-82",
-      "feeds": [
-        "771b8fda4e9e4232168bfca8"
-      ],
-      "occurrences": 2,
-      "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
-      "status": "Pending",
-      "notes": "",
-      "resolution": "",
-      "history": [],
-      "active": true
-    },
-    {
-      "id": "923d5fdab322931da0b0b78b",
-      "kind": "identity",
-      "group": "target:nat-82",
-      "feeds": [
-        "f47dffb3bf38fb4199b459b7"
-      ],
-      "occurrences": 2,
-      "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
-      "status": "Pending",
-      "notes": "",
-      "resolution": "",
-      "history": [],
-      "active": true
-    },
-    {
-      "id": "92909b2245a3b5197c10f8e4",
-      "kind": "identity",
-      "group": "target:nat-12",
-      "feeds": [
-        "045c2008718683973a77a4c2"
-      ],
-      "occurrences": 2,
-      "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
-      "status": "Pending",
-      "notes": "",
-      "resolution": "",
-      "history": [],
-      "active": true
-    },
-    {
-      "id": "9f7a680effe89c490d868873",
-      "kind": "identity",
-      "group": "target:nat-63",
-      "feeds": [
-        "19c24d0e308930f7e27b977b"
-      ],
-      "occurrences": 2,
-      "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
-      "status": "Pending",
-      "notes": "",
-      "resolution": "",
-      "history": [],
-      "active": true
-    },
-    {
-      "id": "b812e8c3b94fdbfcda89f65c",
-      "kind": "identity",
-      "group": "target:nat-99",
-      "feeds": [
-        "9be481b2e6dead51df5e014a"
-      ],
-      "occurrences": 2,
-      "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
-      "status": "Pending",
-      "notes": "",
-      "resolution": "",
-      "history": [],
-      "active": true
-    },
-    {
-      "id": "c52351151ef242a9c51e10db",
-      "kind": "identity",
-      "group": "target:nat-62",
-      "feeds": [
-        "eb85af7f26d8d0403141b358"
-      ],
-      "occurrences": 2,
-      "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
-      "status": "Pending",
-      "notes": "",
-      "resolution": "",
-      "history": [],
-      "active": true
-    },
-    {
-      "id": "cabd5ac1e9f0a689566623df",
-      "kind": "identity",
-      "group": "target:nat-99",
-      "feeds": [
-        "750fa48131133d0ed13d6595"
-      ],
-      "occurrences": 2,
-      "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
-      "status": "Pending",
-      "notes": "",
-      "resolution": "",
-      "history": [],
-      "active": true
-    },
-    {
-      "id": "e47fe0900c2e98f694fe2db9",
-      "kind": "identity",
-      "group": "target:nat-76",
-      "feeds": [
-        "df9dff6061c1b215c7a8495a"
-      ],
-      "occurrences": 2,
-      "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
-      "status": "Pending",
-      "notes": "",
-      "resolution": "",
-      "history": [],
-      "active": true
-    },
-    {
-      "id": "e873ae61a60b45798778afb0",
-      "kind": "identity",
-      "group": "target:nat-62",
-      "feeds": [
-        "7b7b3294759cd747ccd18c06"
-      ],
-      "occurrences": 2,
-      "firstDetected": 1797053076,
-      "lastDetected": 1797053802,
-      "status": "Pending",
-      "notes": "",
-      "resolution": "",
-      "history": [],
-      "active": true
+      "active": false
     }
   ]
 }

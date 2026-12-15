@@ -9,11 +9,20 @@ BUZZR={('epgtalk-free','113452.PlutoTV'),('epgtalk-free','93430.Plex'),('mjh-plu
 FARSCAPE={('epgtalk-free','130175.Plex'),('mjh-plex','6a1610bebdf296985fd95603-635195e9ccee3e1547a8831a')}
 LINKS={('plex','buzzr'):'https://watch.plex.tv/live-tv/channel/buzzr',('plex','stargate by mgm'):'https://watch.plex.tv/live-tv/channel/stargate-by-mgm'}
 
-def consolidate(entries, combine=True):
+# Reviewed identity candidates, not proof of provider availability.
+BUZZR.update({('epgtalk-local','I32.3.108536.gracenote.com'),('epgtalk-free','113452.SamsungTVPlus'),('epgtalk-free','113452.Tubi'),('us-epg-ut','BUZZR.Stream.us2'),('mjh-samsungtvplus','USBD700021WG')})
+
+def compatible(a,b):
+    # Compare only shared coverage; require three matching slots for new associations.
+    if not a or not b: return False
+    lo=max(a[0][0],b[0][0]); hi=min(max(p[1] for p in a),max(p[1] for p in b))
+    aa=[p for p in a if p[0]<hi and p[1]>lo]; bb=[p for p in b if p[0]<hi and p[1]>lo]
+    return len(aa)>=3 and [(p[0],p[1],title_key(p[2])) for p in aa]==[(p[0],p[1],title_key(p[2])) for p in bb]
+
+def consolidate(entries, combine=True, now=None):
     groups={}; output=[]
-    for e in entries:
-        e=dict(e); identity=(e['source'],e.get('feedId'))
-        name=e.get('name',''); platform=e.get('platform')
+    for original in entries:
+        e=dict(original); identity=(e['source'],e.get('feedId')); name=e.get('name',''); platform=e.get('platform')
         key='BUZZR' if identity in BUZZR else 'Farscape' if identity in FARSCAPE else None
         e['links']=[]
         clean=re.sub(r'\s*\(plex\)$','',name,flags=re.I).casefold()
@@ -21,18 +30,8 @@ def consolidate(entries, combine=True):
         if not key or not combine: output.append(e); continue
         groups.setdefault(key,[]).append(e)
     for name, feeds in groups.items():
-        # Merge only when every overlapping interval agrees; no gap filling across conflicting feeds.
-        base=max(feeds,key=lambda e:len(e['programs'])); merged={tuple(p[:2]):list(p) for p in base['programs']}; safe=True
-        for e in feeds:
-            for p in e['programs']:
-                overlaps=[q for q in merged.values() if p[0]<q[1] and p[1]>q[0]]
-                if overlaps:
-                    q=merged.get(tuple(p[:2]));
-                    if q is None or title_key(q[2])!=title_key(p[2]): safe=False; break
-                    if len(p)>3 and p[3] and (len(q)<4 or not q[3]): q[3:]=p[3:]
-                else: merged[tuple(p[:2])]=list(p)
-            if not safe: break
-        if not safe: output.extend(feeds); continue
+        # One reviewed identity row; retain every independent schedule, including conflicts.
+        base=max(feeds,key=lambda e: (any(p[0]<=now<p[1] for p in e['programs']) if now is not None else bool(e['programs']),len(e['programs'])))
         links={l['url']:l for e in feeds for l in e['links']}
-        output.append({**base,'name':name,'names':sorted({n for e in feeds for n in e.get('names',[])}),'programs':sorted(merged.values()),'links':list(links.values()),'members':[e['id'] for e in feeds],'platforms':sorted({e['platform'] for e in feeds if e.get('platform')})})
+        output.append({**base,'name':name,'names':sorted({name}|{n for e in feeds for n in e.get('names',[])}),'links':list(links.values()),'members':[e['id'] for e in feeds],'platforms':sorted({e['platform'] for e in feeds if e.get('platform')}),'variants':[{**e,'agrees':e is base or compatible(base['programs'],e['programs'])} for e in feeds]})
     return output

@@ -1,4 +1,8 @@
-import hashlib, difflib, argparse, collections, datetime as dt, gzip, json, re, tempfile, time, urllib.request, xml.etree.ElementTree as ET, resource
+import hashlib, difflib, argparse, collections, datetime as dt, gzip, json, re, tempfile, time, urllib.request, xml.etree.ElementTree as ET
+try:
+    import resource
+except ImportError:
+    resource = None
 from pathlib import Path
 from directory import build, stable
 from testguide import bundle, write_guide
@@ -88,7 +92,7 @@ def parse(path, channels, now, end, reviewed=None, source=None, private_schedule
                         if a<end and b>now:
                             variants[fid].add((a,b,title))
                             if private_schedules is not None:
-                                private_meta[(fid,a,b,title)]={k:v for k,v in {"episode":e.findtext("sub-title"),"episodeNumber":e.findtext("episode-num"),"new":True if e.find("new") is not None else None}.items() if v is not None}
+                                private_meta[(fid,a,b,title)]={k:v for k,v in {"episode":e.findtext("sub-title"),"episodeNumber":e.findtext("episode-num"),"episodeNumbers":[{"system":x.get("system",""),"value":x.text} for x in e.findall("episode-num")],"new":True if e.find("new") is not None else None}.items() if v is not None}
                             if cid: records[cid].add((a,b,title))
                     except (ValueError,KeyError): invalid+=1
                 root.remove(e)
@@ -209,7 +213,7 @@ def main():
                 records,metrics=parse(path,channels,args.now,args.now+7*86400,reviewed,s,private_schedules); results.append((s,records)); row.update(metrics,bytes=path.stat().st_size,programs=sum(map(len,records.values())),current=sum(any(a<=args.now<b for a,b,_ in v) for v in records.values()),status='ok')
         except Exception as e: row.update(status='error',error=str(e))
         row['seconds']=round(time.monotonic()-start,2); stats.append(row)
-    diagnostics={}; merged,conflicts=merge(results,diagnostics,args.now); current={k for k,v in merged.items() if any(p['startUtc']<=args.now<p['stopUtc'] for p in v)}; payload=json.dumps(merged,separators=(',',':')).encode(); report=dict(asOf=args.now,channels=len(channels),matchedWithPrograms=len(merged),current=len(current),missingCurrent=[c['name'] for c in channels if c['id'] not in current],conflicts=conflicts,sources=stats,outputBytes=len(payload),gzipBytes=len(gzip.compress(payload)),seconds=round(time.monotonic()-t,2),peakRSSKiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+    diagnostics={}; merged,conflicts=merge(results,diagnostics,args.now); current={k for k,v in merged.items() if any(p['startUtc']<=args.now<p['stopUtc'] for p in v)}; payload=json.dumps(merged,separators=(',',':')).encode(); report=dict(asOf=args.now,channels=len(channels),matchedWithPrograms=len(merged),current=len(current),missingCurrent=[c['name'] for c in channels if c['id'] not in current],conflicts=conflicts,sources=stats,outputBytes=len(payload),gzipBytes=len(gzip.compress(payload)),seconds=round(time.monotonic()-t,2),peakRSSKiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss if resource else None)
     report["conflictAnalysis"]=diagnostics
     report['identityReview']={'blockedAssociations':sum(len(r.get('blockedAssociations',[])) for r in stats),'candidateFeedsWithCurrent':sum(sum(x['current'] for x in r.get('discovered',[])) for r in stats),'candidateFeedsAreNotVerifiedChannels':True}
     # Compare source coverage in priority order, without counting duplicates twice.
