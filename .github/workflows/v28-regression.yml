@@ -22,3 +22,12 @@ jobs:
         working-directory: epg-lab
       - run: node browser-provider-test.cjs
         working-directory: epg-lab
+      - run: |
+          tmp=$(mktemp -d)
+          python3 browser-delivery-fixture.py "$tmp"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$tmp" &
+          server=$!
+          trap 'kill "$server"; rm -rf "$tmp"' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/manifest.json >/dev/null && break; sleep 1; done
+          DELIVERY_URL=http://127.0.0.1:8765/ node browser-provider-test.cjs
+        working-directory: epg-lab
