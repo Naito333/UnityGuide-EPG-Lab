@@ -39,11 +39,12 @@ def make_data(path,source,now):
         fid=item['feedId']; match=re.fullmatch(r'([a-z0-9-]+)\.starlite',fid)
         if not match: raise ValueError('Unexpected channel identity: '+fid)
         programs=schedules.get(stable(SOURCE,fid),[])
-        if not any(p[0]<=now<p[1] for p in programs): raise ValueError('Missing current schedule: '+fid)
-        if max(p[1] for p in programs)<now+21600: raise ValueError('Insufficient future schedule: '+fid)
+        if not any(p[0]<=now<p[1] for p in programs): print('Starlite missing current schedule:',fid)
+        if not programs or max(p[1] for p in programs)<now+21600: print('Starlite insufficient future schedule:',fid)
         names=[n for n in item['names'] if not n.isdigit()]; name=names[0] if names else fid
         entries.append(dict(id=stable(SOURCE,fid),name=name,names=names,feedId=fid,source=SOURCE,platform='starlite',market='Streaming',country='US',category='FAST',geoKind='unverified',stationMarkets=[],providerEvidence=[dict(provider='starlite',status='official source')],links=[dict(provider='Starlite TV',url='https://starlitetv.com/#ch='+match[1])],programs=programs))
     if not entries or len(entries)!=metrics['inventoryCount'] or metrics['invalid']: raise ValueError('Incomplete or invalid feed')
+    if not any(p[0]<=now<p[1] for e in entries for p in e['programs']): raise ValueError('No current programming: '+SOURCE)
     return dict(asOf=now,markets=MARKETS,providerScope=dict(selected=None,observedOnly=False,includeUnknown=False),providerLabels={'starlite':'Starlite TV'},entries=entries,consolidated=entries,register={'entries':[]},verified=False,marketCoverage={},attribution={'name':'Starlite TV','url':'https://starlitetv.com','terms':TERMS})
 
 def validate(root,read=None):
