@@ -1,0 +1,33 @@
+name: V28 regression (no deployment)
+on:
+  push:
+    branches: ['fix/v28-provider-links']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m unittest -v
+        working-directory: epg-lab
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+        working-directory: epg-lab
+      - run: npx playwright install --with-deps chromium
+        working-directory: epg-lab
+      - run: node browser-provider-test.cjs
+        working-directory: epg-lab
+      - run: |
+          tmp=$(mktemp -d)
+          python3 browser-delivery-fixture.py "$tmp"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$tmp" &
+          server=$!
+          trap 'kill "$server"; rm -rf "$tmp"' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/manifest.json >/dev/null && break; sleep 1; done
+          DELIVERY_URL=http://127.0.0.1:8765/ node browser-provider-test.cjs
+        working-directory: epg-lab

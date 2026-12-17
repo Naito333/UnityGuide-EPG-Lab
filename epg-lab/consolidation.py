@@ -49,13 +49,22 @@ def consolidate(entries, combine=True, now=None):
         key='BUZZR' if identity in BUZZR else 'Farscape' if identity in FARSCAPE else None
         e['links']=[]
         clean=re.sub(r'\s*\(plex\)$','',name,flags=re.I).casefold()
-        if (platform,clean) in LINKS: e['links']=[{'provider':platform,'url':LINKS[platform,clean]}]
+        if identity in BUZZR and (platform,clean)==('plex','buzzr'): e['links']=[{'provider':platform,'url':LINKS[platform,clean]}]
+        # Native Pluto identifiers are provider-specific, unlike third-party numeric IDs.
+        if platform=='pluto' and identity[0]=='mjh-plutotv' and re.fullmatch(r'[a-f0-9]{24}',identity[1] or ''):
+            e['links']=[{'provider':'pluto','url':'https://pluto.tv/us/live-tv/'+identity[1],'availability':'unverified'}]
+        elif platform=='pluto' and identity==('epgtalk-free','113452.PlutoTV'):
+            e['links']=[{'provider':'pluto','url':'https://pluto.tv/us/live-tv/5812bfbe4ced4f7b601b12e6','availability':'unverified'}]
+        if identity in FARSCAPE and (platform,clean)==('plex','farscape'):
+            e['links']=[{'provider':'plex','url':'https://watch.plex.tv/live-tv/channel/farscape'}]
+        if identity[0]=='starlite-tv' and re.fullmatch(r'[a-z0-9-]+\.starlite',identity[1] or ''):
+            e['links']=[{'provider':'starlite','url':'https://starlitetv.com/#ch='+identity[1].removesuffix('.starlite')}]
         if not combine: output.append(e); continue
         if key: reviewed[key].append(e)
         else: candidates[candidate_key(e)].append(e)
     def row(name,feeds,kind):
         base=max(feeds,key=lambda e:(any(p[0]<=now<p[1] for p in e['programs']) if now is not None else bool(e['programs']),len(e['programs']),e['id']))
-        links={l['provider']:l for e in feeds for l in e['links']}
+        links={l['provider']:l for e in feeds if e is base or schedule_agrees(base['programs'],e['programs']) for l in e['links']}
         return {**base,'id':stable('consolidated',kind,name,sorted(e['id'] for e in feeds)),'defaultVariant':base['id'],'name':name,'names':sorted({name}|{n for e in feeds for n in e.get('names',[])}),'links':list(links.values()),'members':[e['id'] for e in feeds],'platforms':sorted({e['platform'] for e in feeds if e.get('platform')}),'groupKind':kind,'variants':[{**e,'agrees':e is base or schedule_agrees(base['programs'],e['programs'])} for e in feeds]}
     for name,feeds in reviewed.items(): output.append(row(name,feeds,'reviewed identity'))
     for key,feeds in candidates.items():
