@@ -57,6 +57,8 @@ def consolidate(entries, combine=True, now=None):
             e['links']=[{'provider':'pluto','url':'https://pluto.tv/us/live-tv/5812bfbe4ced4f7b601b12e6','availability':'unverified'}]
         if identity in FARSCAPE and (platform,clean)==('plex','farscape'):
             e['links']=[{'provider':'plex','url':'https://watch.plex.tv/live-tv/channel/farscape'}]
+        if identity[0]=='starlite-tv' and re.fullmatch(r'[a-z0-9-]+\.starlite',identity[1] or ''):
+            e['links']=[{'provider':'starlite','url':'https://starlitetv.com/#ch='+identity[1].removesuffix('.starlite')}]
         if not combine: output.append(e); continue
         if key: reviewed[key].append(e)
         else: candidates[candidate_key(e)].append(e)
