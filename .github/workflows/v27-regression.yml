@@ -1,0 +1,15 @@
+name: V27 regression (no deployment)
+on:
+  push:
+    branches: ['fix/v27-publication-readiness']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m unittest -v
+        working-directory: epg-lab

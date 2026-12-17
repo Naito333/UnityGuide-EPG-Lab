@@ -36,3 +36,33 @@ class PublicationTest(unittest.TestCase):
    root=Path(tmp)/'assets'; export(root,data,{'sources':[{'id':s['id'],'status':'ok'} for s in sources]}); validate(root)
    second=Path(tmp)/'next'; restore(second,lambda n:(root/n).read_bytes()); data['asOf']+=1; export(second,data,{'sources':[{'id':s['id'],'status':'ok'} for s in sources]}); self.assertIsNotNone(validate(second)['previous'])
    with self.assertRaises(ValueError): collect(sources,paths,now+86400)
+
+ def test_remote_readiness(self):
+  import subprocess
+  from publication import verify_publication
+  from delivery import encode
+  import hashlib
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp)
+   def put(name,value):
+    raw=encode(value); (root/name).write_bytes(raw)
+    return dict(file=name,bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
+   asset=put('entries-test.json',[])
+   current=put('catalog-current.json',{'entries':asset})
+   previous=put('catalog-previous.json',{'entries':asset})
+   manifest=dict(schema=1,current=dict(sources=[SOURCE],activeFeeds=1,catalog=current),previous=dict(sources=[SOURCE],activeFeeds=1,catalog=previous))
+   put('manifest.json',manifest)
+   failures=[True]
+   def read(name):
+    if name==previous['file'] and failures:
+     failures.pop()
+     raise subprocess.CalledProcessError(22,['curl',name])
+    return (root/name).read_bytes()
+   waits=[]
+   self.assertEqual(verify_publication(root,read,attempts=2,sleep=waits.append),manifest)
+   self.assertEqual(waits,[5])
+   def missing(name):
+    if name==previous['file']: raise subprocess.CalledProcessError(22,['curl',name])
+    return (root/name).read_bytes()
+   with self.assertRaisesRegex(ValueError,'catalog-previous'):
+    verify_publication(root,missing,attempts=2,sleep=lambda _:None)

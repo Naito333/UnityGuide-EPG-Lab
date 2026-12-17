@@ -119,10 +119,30 @@ def prepare(root):
     (root/'_headers').write_text('/*\n  Access-Control-Allow-Origin: https://unityguide.dlgustafson1.workers.dev\n  X-Content-Type-Options: nosniff\n  Cache-Control: no-cache\n')
     validate(root); print('Publication ready:',active,'current feeds; sources:',len(sources))
 
+def verify_publication(root, read=fetch, attempts=4, delay=5, sleep=time.sleep):
+    expected=validate(root)
+    def checked_read(name):
+        try:
+            return read(name)
+        except (OSError, subprocess.CalledProcessError) as exc:
+            raise ValueError('Remote asset retrieval failed: '+name) from exc
+    for attempt in range(attempts):
+        try:
+            if json.loads(checked_read('manifest.json'))!=expected:
+                raise ValueError('Remote manifest differs')
+            validate(root,checked_read)
+            if json.loads(checked_read('manifest.json'))!=expected:
+                raise ValueError('Remote manifest changed during verification')
+            return expected
+        except ValueError as exc:
+            if attempt+1==attempts: raise
+            print(f'Publication verification attempt {attempt+1} failed: {exc}; retrying',flush=True)
+            sleep(delay)
+
 if __name__=='__main__':
     root=Path('staging-assets')
     if sys.argv[1]=='prepare': prepare(root)
     elif sys.argv[1]=='verify':
-        if json.loads(fetch('manifest.json'))!=validate(root,fetch): raise ValueError('Remote manifest differs')
+        verify_publication(root)
         print('Published real programming verified')
     else: raise ValueError('Unknown mode')
