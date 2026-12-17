@@ -159,7 +159,7 @@ def prepare(root):
     (root/'_headers').write_text('/*\n  Access-Control-Allow-Origin: https://unityguide.dlgustafson1.workers.dev\n  X-Content-Type-Options: nosniff\n  Cache-Control: no-cache\n')
     validate(root); print('Publication ready:',active,'current feeds; sources:',len(sources))
 
-def verify_publication(root, read=fetch, attempts=4, delay=5, sleep=time.sleep):
+def verify_publication(root, read=fetch, attempts=6, delay=30, sleep=time.sleep):
     expected=validate(root)
     def checked_read(name):
         try:
