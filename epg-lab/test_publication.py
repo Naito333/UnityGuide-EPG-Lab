@@ -60,7 +60,7 @@ class PublicationTest(unittest.TestCase):
     return (root/name).read_bytes()
    waits=[]
    self.assertEqual(verify_publication(root,read,attempts=2,sleep=waits.append),manifest)
-   self.assertEqual(waits,[5])
+   self.assertEqual(waits,[30])
    def missing(name):
     if name==previous['file']: raise subprocess.CalledProcessError(22,['curl',name])
     return (root/name).read_bytes()
