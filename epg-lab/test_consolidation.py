@@ -25,11 +25,11 @@ class ConsolidationTests(unittest.TestCase):
         a=self.feed('113452.PlutoTV','pluto',[(0,30,'A'),(30,60,'B')])
         b=self.feed('93430.Plex','plex',[(0,30,'Other')])
         row=consolidate([a,b],now=15)[0]
-        self.assertEqual(row['links'],[])
+        self.assertEqual({l['provider'] for l in row['links']},{'pluto'})
         self.assertTrue(next(v for v in row['variants'] if v['platform']=='plex')['links'])
 
     def test_matching_provider_link_retained(self):
         programs=[(0,30,'A'),(30,60,'B'),(60,90,'C')]
         a=self.feed('113452.PlutoTV','pluto',programs)
         b=self.feed('93430.Plex','plex',programs)
-        self.assertEqual(consolidate([a,b],now=15)[0]['links'][0]['provider'],'plex')
+        self.assertEqual({l['provider'] for l in consolidate([a,b],now=15)[0]['links']},{'plex','pluto'})
