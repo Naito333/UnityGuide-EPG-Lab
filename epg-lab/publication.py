@@ -80,7 +80,13 @@ def plex_catalog():
                 for key in (channel.get('id'),channel.get('gridKey')):
                     if isinstance(key,str) and key:
                         matches.setdefault(key,set()).add(slug)
+        # Plex lineup prefixes vary; the native station suffix can remain stable.
+        suffixes={}
+        for key,slugs in matches.items():
+            if re.fullmatch(r'[a-f0-9]{24}-[a-f0-9]{24}',key):
+                suffixes.setdefault(key.split('-')[1],set()).update(slugs)
         result={key:next(iter(slugs)) for key,slugs in matches.items() if len(slugs)==1}
+        result.update({'station:'+key:next(iter(slugs)) for key,slugs in suffixes.items() if len(slugs)==1})
         print('Plex catalog identities:',len(result))
         return result
     except (OSError,ValueError,KeyError,TypeError):
