@@ -65,7 +65,7 @@ def consolidate(entries, combine=True, now=None):
     def row(name,feeds,kind):
         base=max(feeds,key=lambda e:(any(p[0]<=now<p[1] for p in e['programs']) if now is not None else bool(e['programs']),len(e['programs']),e['id']))
         links={l['provider']:l for e in feeds if e is base or schedule_agrees(base['programs'],e['programs']) for l in e['links']}
-        return {**base,'id':stable('consolidated',kind,name,sorted(e['id'] for e in feeds)),'defaultVariant':base['id'],'name':name,'names':sorted({name}|{n for e in feeds for n in e.get('names',[])}),'links':list(links.values()),'members':[e['id'] for e in feeds],'platforms':sorted({e['platform'] for e in feeds if e.get('platform')}),'groupKind':kind,'variants':[{**e,'agrees':e is base or schedule_agrees(base['programs'],e['programs'])} for e in feeds]}
+        return {**base,'id':stable('consolidated',kind,name,sorted(e['id'] for e in feeds)),'defaultVariant':base['id'],'name':name,'names':sorted({name}|{n for e in feeds for n in e.get('names',[])}),'links':list(links.values()),'members':[e['id'] for e in feeds],'platforms':sorted({e['platform'] for e in feeds if e.get('platform')}),'groupKind':kind,'variants':[{**e,'agrees':e is base or schedule_agrees(base['programs'],e['programs']),'alternativeLinks':list({l['provider']:l for f in feeds if f is not e and schedule_agrees(e['programs'],f['programs']) for l in f['links']}.values())} for e in feeds]}
     for name,feeds in reviewed.items(): output.append(row(name,feeds,'reviewed identity'))
     for key,feeds in candidates.items():
         clusters=[]

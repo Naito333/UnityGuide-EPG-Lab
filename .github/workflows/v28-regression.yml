@@ -1,7 +1,7 @@
 name: V28 regression (no deployment)
 on:
   push:
-    branches: ['fix/v28-provider-links']
+    branches: ['fix/v28-provider-links', 'fix/v29-provider-selector']
   workflow_dispatch:
 permissions:
   contents: read
