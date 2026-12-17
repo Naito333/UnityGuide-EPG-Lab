@@ -50,6 +50,8 @@ def consolidate(entries, combine=True, now=None):
         e['links']=[]
         clean=re.sub(r'\s*\(plex\)$','',name,flags=re.I).casefold()
         if identity in BUZZR and (platform,clean)==('plex','buzzr'): e['links']=[{'provider':platform,'url':LINKS[platform,clean]}]
+        if identity in {('mjh-plutotv','5812bfbe4ced4f7b601b12e6'),('epgtalk-free','113452.PlutoTV')} and platform=='pluto':
+            e['links']=[{'provider':'pluto','url':'https://pluto.tv/us/live-tv/5812bfbe4ced4f7b601b12e6'}]
         if not combine: output.append(e); continue
         if key: reviewed[key].append(e)
         else: candidates[candidate_key(e)].append(e)
