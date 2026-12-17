@@ -1,0 +1,15 @@
+name: V28 regression (no deployment)
+on:
+  push:
+    branches: ['fix/v28-provider-links']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m unittest -v
+        working-directory: epg-lab
