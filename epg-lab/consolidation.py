@@ -42,7 +42,7 @@ def schedule_agrees(a,b):
         if any(xx[k] and yy[k] and xx[k]!=yy[k] for k in xx.keys() & yy.keys()): return False
     return True
 
-def consolidate(entries, combine=True, now=None):
+def consolidate(entries, combine=True, now=None, plex_links=None):
     reviewed=defaultdict(list); candidates=defaultdict(list); output=[]
     for original in entries:
         e=dict(original); identity=(e['source'],e.get('feedId')); name=e.get('name',''); platform=e.get('platform')
@@ -59,6 +59,8 @@ def consolidate(entries, combine=True, now=None):
             e['links']=[{'provider':'plex','url':'https://watch.plex.tv/live-tv/channel/farscape'}]
         if identity[0]=='starlite-tv' and re.fullmatch(r'[a-z0-9-]+\.starlite',identity[1] or ''):
             e['links']=[{'provider':'starlite','url':'https://starlitetv.com/#ch='+identity[1].removesuffix('.starlite')}]
+        if platform=='plex' and identity[0]=='mjh-plex' and (slug:=(plex_links or {}).get(identity[1])):
+            e['links']=[{'provider':'plex','url':'https://watch.plex.tv/live-tv/channel/'+slug,'availability':'unverified'}]
         if not combine: output.append(e); continue
         if key: reviewed[key].append(e)
         else: candidates[candidate_key(e)].append(e)
