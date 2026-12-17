@@ -7,7 +7,7 @@ from regional import classify, MARKETS
 from market_registry import coverage
 from providers import select, PROVIDERS
 
-def bundle(report, schedules, sources, market=None, providers=None, observed_only=False, include_unknown=False):
+def bundle(report, schedules, sources, market=None, providers=None, observed_only=False, include_unknown=False, plex_links=None):
     meta={s['id']:s for s in sources}
     entries=[]
     for e in report['candidateDirectory']['entries']:
@@ -20,7 +20,7 @@ def bundle(report, schedules, sources, market=None, providers=None, observed_onl
         entries=[e for e in entries if e['geoKind']!='local' or market in e['stationMarkets']]
     before=len(entries)
     entries=select(entries,providers,observed_only,include_unknown)
-    return {'providerScope':{'selected':sorted(providers) if providers is not None else None,'observedOnly':observed_only,'includeUnknown':include_unknown,'before':before,'after':len(entries)},'providerLabels':PROVIDERS,'asOf':report['asOf'],'entries':consolidate(entries,False),'consolidated':consolidate(entries,now=report['asOf']),'register':report['verificationRegister'],'verified':False,'markets':{market:MARKETS[market]} if market else MARKETS,'marketCoverage':{market:all_coverage[market]} if market else all_coverage}
+    return {'providerScope':{'selected':sorted(providers) if providers is not None else None,'observedOnly':observed_only,'includeUnknown':include_unknown,'before':before,'after':len(entries)},'providerLabels':PROVIDERS,'asOf':report['asOf'],'entries':consolidate(entries,False,plex_links=plex_links),'consolidated':consolidate(entries,now=report['asOf'],plex_links=plex_links),'register':report['verificationRegister'],'verified':False,'markets':{market:MARKETS[market]} if market else MARKETS,'marketCoverage':{market:all_coverage[market]} if market else all_coverage}
 
 def write_guide(path, data):
     # JSON is embedded as inert text; escape HTML delimiters to prevent injection.
