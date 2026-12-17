@@ -58,7 +58,42 @@ def validate(root,read=None):
         for d in json.loads(verify(read(s['catalog']['file']),s['catalog'])).values(): verify(read(d['file']),d)
     return m
 
-def collect(sources, paths, now):
+def plex_catalog():
+    """Fetch public lineup metadata only; never retain tokens or stream URLs."""
+    import urllib.request, urllib.parse, uuid
+    params={'X-Plex-Product':'UnityGuide','X-Plex-Version':'1.0','X-Plex-Client-Identifier':str(uuid.uuid4()),'X-Plex-Platform':'Web'}
+    def request(url, extra=None, method='GET'):
+        query=urllib.parse.urlencode({**params,**(extra or {})})
+        req=urllib.request.Request(url+'?'+query,headers={'Accept':'application/json'},method=method)
+        with urllib.request.urlopen(req,timeout=30) as response:
+            return json.load(response)
+    try:
+        token=request('https://clients.plex.tv/api/v2/users/anonymous',method='POST')['authToken']
+        root=request('https://epg.provider.plex.tv/')
+        genres={g['identifier'] for f in root['MediaProvider']['Feature'] for g in f.get('GridChannelFilter',[]) if g.get('identifier')}
+        matches={}
+        for genre in sorted(genres):
+            data=request('https://epg.provider.plex.tv/lineups/plex/channels',{'genre':genre,'X-Plex-Token':token})
+            for channel in data['MediaContainer'].get('Channel',[]):
+                slug=channel.get('slug')
+                if not isinstance(slug,str) or not re.fullmatch(r'[a-zA-Z0-9-]+',slug): continue
+                for key in (channel.get('id'),channel.get('gridKey')):
+                    if isinstance(key,str) and key:
+                        matches.setdefault(key,set()).add(slug)
+        # Plex lineup prefixes vary; the native station suffix can remain stable.
+        suffixes={}
+        for key,slugs in matches.items():
+            if re.fullmatch(r'[a-f0-9]{24}-[a-f0-9]{24}',key):
+                suffixes.setdefault(key.split('-')[1],set()).update(slugs)
+        result={key:next(iter(slugs)) for key,slugs in matches.items() if len(slugs)==1}
+        result.update({'station:'+key:next(iter(slugs)) for key,slugs in suffixes.items() if len(slugs)==1})
+        print('Plex catalog identities:',len(result))
+        return result
+    except (OSError,ValueError,KeyError,TypeError):
+        print('Plex catalog unavailable; retaining existing reviewed link rules')
+        return {}
+
+def collect(sources, paths, now, plex_links=None):
     schedules={}; stats=[]; official=None
     channels=json.loads(Path('channels.json').read_text())
     mappings=json.loads(Path('mappings.json').read_text())
@@ -74,7 +109,7 @@ def collect(sources, paths, now):
         stats.append(dict(m,id=sid,status='ok'))
     report={'sources':stats,'asOf':now}
     report['candidateDirectory'],report['verificationRegister']=build(report,channels,{})
-    data=bundle(report,schedules,sources)
+    data=bundle(report,schedules,sources,plex_links=plex_links)
     # Do not expose the private review register in public assets.
     data['register']={'entries':[]}
     if official:
@@ -91,7 +126,7 @@ def prepare(root):
         for source in sources:
             path=Path(tmp)/source['id']; paths[source['id']]=path
             subprocess.run(['curl','--fail','--silent','--show-error','--location','--max-redirs','3','--proto','=https','--proto-redir','=https','--max-time','120','--max-filesize',str(256*1024*1024),'--output',str(path),source['url']],check=True)
-        data=collect(sources,paths,int(time.time()))
+        data=collect(sources,paths,int(time.time()),plex_links=plex_catalog())
     active=sum(any(p[0]<=data['asOf']<p[1] for p in e['programs']) for e in data['entries'])
     if old:
         previous = old['activeFeeds']

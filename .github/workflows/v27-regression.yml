@@ -1,7 +1,7 @@
 name: V27 regression (no deployment)
 on:
   push:
-    branches: ['fix/v27-publication-readiness']
+    branches: ['fix/v27-publication-readiness', 'fix/automatic-plex-links']
   workflow_dispatch:
 permissions:
   contents: read
