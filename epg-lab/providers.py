@@ -17,7 +17,9 @@ def select(entries, providers=None, observed_only=False, include_unknown=False):
     return out
 
 # User-confirmed search destination, not evidence of subscription or carriage.
-SEARCH_LINKS={('Salt Lake City','KUTV'):'https://tv.youtube.com/search/KUTV'}
+from urllib.parse import quote
+from regional import MARKETS
+from station_identity import parse
 
 def search_links(entry):
     if entry.get('geoKind')!='local' or entry.get('platform') or entry.get('distributionPlatform'):
@@ -25,6 +27,7 @@ def search_links(entry):
     calls=entry.get('callSigns',[])
     if len(calls)!=1:
         return []
-    return [{'provider':'youtube-tv','url':url,'kind':'search','availability':'unverified'}
-            for (market,call),url in SEARCH_LINKS.items()
-            if call==calls[0] and market in entry.get('stationMarkets',[])]
+    call=calls[0]
+    if parse(call)!=(call,None) or not any(call in MARKETS.get(m,{}).get('stations','').split() for m in entry.get('stationMarkets',[])):
+        return []
+    return [{'provider':'youtube-tv','url':'https://tv.youtube.com/search/'+quote(call,safe=''),'kind':'search','availability':'unverified'}]
