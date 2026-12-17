@@ -67,12 +67,15 @@ def plex_catalog():
         req=urllib.request.Request(url+'?'+query,headers={'Accept':'application/json'},method=method)
         with urllib.request.urlopen(req,timeout=30) as response:
             return json.load(response)
+    stage='anonymous authentication'
     try:
         token=request('https://clients.plex.tv/api/v2/users/anonymous',method='POST')['authToken']
+        stage='genre discovery'
         root=request('https://epg.provider.plex.tv/')
         genres={g['identifier'] for f in root['MediaProvider']['Feature'] for g in f.get('GridChannelFilter',[]) if g.get('identifier')}
         matches={}
         for genre in sorted(genres):
+            stage='channel lineup'
             data=request('https://epg.provider.plex.tv/lineups/plex/channels',{'genre':genre,'X-Plex-Token':token})
             for channel in data['MediaContainer'].get('Channel',[]):
                 slug=channel.get('slug')
@@ -91,7 +94,7 @@ def plex_catalog():
         return result
     except (OSError,ValueError,KeyError,TypeError) as exc:
         # Avoid logging request URLs or authentication tokens.
-        print('Plex catalog unavailable:',type(exc).__name__,getattr(exc,'code',''),'; retaining existing reviewed link rules')
+        print('Plex catalog unavailable at',stage,':',type(exc).__name__,getattr(exc,'code',''),'; retaining existing reviewed link rules')
         return {}
 
 def collect(sources, paths, now, plex_links=None):
