@@ -14,3 +14,11 @@ class ProviderSearchTests(unittest.TestCase):
     def test_search_not_availability(self):
         self.assertEqual(select([self.entry],providers=['youtube-tv']),[])
         self.assertEqual(select([self.entry])[0]['providerEvidence'],[])
+
+    def test_registry_expansion(self):
+        for call,market in [('KSL','Salt Lake City'),('KSTU','Salt Lake City'),('WABC','New York City')]:
+            entry=dict(self.entry,callSigns=[call],stationMarkets=[market])
+            self.assertEqual(search_links(entry)[0]['url'],'https://tv.youtube.com/search/'+call)
+    def test_unknown_or_invalid_station(self):
+        for call in ['ZZZZ','KUTV/other','KUTV-DT2']:
+            self.assertEqual(search_links(dict(self.entry,callSigns=[call])),[])
