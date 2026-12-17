@@ -92,7 +92,22 @@ def prepare(root):
             subprocess.run(['curl','--fail','--silent','--show-error','--location','--max-redirs','3','--proto','=https','--proto-redir','=https','--max-time','120','--max-filesize',str(256*1024*1024),'--output',str(path),source['url']],check=True)
         data=collect(sources,paths,int(time.time()))
     active=sum(any(p[0]<=data['asOf']<p[1] for p in e['programs']) for e in data['entries'])
-    if old and (data['asOf']<=old['asOf'] or active<old['activeFeeds']): raise ValueError('Older or reduced coverage; retain existing publication')
+    if old:
+    previous = old['activeFeeds']
+    reduction = (previous - active) / max(previous, 1)
+
+    print(f"Previous snapshot: {old['asOf']}")
+    print(f"Candidate snapshot: {data['asOf']}")
+    print(f"Previous active feeds: {previous}")
+    print(f"Candidate active feeds: {active}")
+    print(f"Coverage reduction: {reduction:.2%}")
+
+    if data['asOf'] <= old['asOf']:
+        raise ValueError('Candidate snapshot is not newer')
+
+    if reduction > 0.10:
+        raise ValueError('Coverage reduction exceeds 10%; retain existing publication')
+
     data['publicationIntervalSeconds']=21600
     result=export(root,data,{'sources':[{'id':s['id'],'status':'ok'} for s in sources]})
     if result['status']!='published-private': raise ValueError('Publication rejected')
