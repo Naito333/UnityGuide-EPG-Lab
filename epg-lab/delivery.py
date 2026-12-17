@@ -60,6 +60,9 @@ def export(root,data,report):
     template=template.replace("sel.value=choices[e.id]??sel.value;selected=e.variants[Number(sel.value)]||e;", "const eligible=e.variants.map((v,i)=>[v,i]).filter(([v])=>!$('provider').value||label(v)===$('provider').value);const preferred=choices[e.id]??sel.value;sel.value=eligible.some(([v,i])=>String(i)===String(preferred))?preferred:(eligible[0]?.[1]??sel.value);selected=e.variants[Number(sel.value)]||e;")
     template=template.replace("const s=node('section','',a),items=selected.programs.filter", "const s=node('section','',a);const loading=node('div','Loading schedule…',s);getSchedule(selected).then(programs=>{if(epoch!==renderEpoch)return;loading.remove();const items=programs.filter")
     template=template.replace("fmt(p[1]),n)}}}for(const i", "fmt(p[1]),n)}}).catch(err=>{if(epoch===renderEpoch)loading.textContent='Schedule unavailable: '+err.message});}}for(const i")
+    location_script=Path(__file__).with_name('regional_location.js').read_text(encoding='utf-8')
+    template=template.replace('const d=await loadSnapshot()',location_script+'\nconst d=await loadSnapshot()',1)
+    template=template.replace('render();setInterval(render,30000);',"installRegionalLocation(d,$('region'),$('scope'),render);render();setInterval(render,30000);",1)
     atomic(root/'index.html',template.encode())
     def compact(s):
         return {**{k:v for k,v in s.items() if k not in ('files','catalog')},'catalog':catalog(s['files'])} if s else None

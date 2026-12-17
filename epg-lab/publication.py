@@ -108,6 +108,9 @@ def prepare(root):
         if reduction > 0.10:
             raise ValueError('Coverage reduction exceeds 10%; retain existing publication')
 
+    from location_registry import load_optional
+    registry=load_optional(Path(__file__).with_name('location-registry.json'), MARKETS)
+    if registry is not None: data['locationRegistry']=registry
     data['publicationIntervalSeconds']=21600
     result=export(root,data,{'sources':[{'id':s['id'],'status':'ok'} for s in sources]})
     if result['status']!='published-private': raise ValueError('Publication rejected')

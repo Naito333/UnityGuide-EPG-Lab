@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "sources": [
+    "UnityGuide pilot city ZIP examples; limited coverage, not a nationwide DMA crosswalk"
+  ],
+  "zips": {
+    "84321": {
+      "markets": [
+        "Salt Lake City"
+      ],
+      "status": "matched"
+    },
+    "84101": {
+      "markets": [
+        "Salt Lake City"
+      ],
+      "status": "matched"
+    },
+    "10001": {
+      "markets": [
+        "New York City"
+      ],
+      "status": "matched"
+    },
+    "90001": {
+      "markets": [
+        "Los Angeles"
+      ],
+      "status": "matched"
+    },
+    "60601": {
+      "markets": [
+        "Chicago"
+      ],
+      "status": "matched"
+    }
+  }
+}

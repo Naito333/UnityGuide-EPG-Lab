@@ -1,5 +1,5 @@
 """Explicit pilot market station identities; source geography is not station geography."""
-import re
+from station_identity import parse
 from pathlib import Path
 from market_registry import load_registry
 MARKETS={
@@ -10,13 +10,15 @@ MARKETS={
 }
 MARKETS=load_registry(Path(__file__).with_name("market-registry.csv"), MARKETS)
 def classify(e):
-    # Only exact station identifiers, never substring matches or provider news channels.
+    # Explicit registry membership permits exact calls from mixed terrestrial feeds.
+    # Unknown calls require local-source evidence; FAST feeds never qualify.
     fid=e.get('feedId',''); names=e.get('names',[])+[e.get('name','')]
-    local_source='.us_locals' in fid or e.get('source')=='epgtalk-local'
+    local_source='.us_locals' in fid.lower() or e.get('source')=='epgtalk-local'
+    known={call for v in MARKETS.values() for call in v['stations'].split()}
     calls=set()
-    if local_source and not e.get('platform'):
+    if not (e.get('platform') or e.get('distributionPlatform')):
         for n in names+[fid.split('.')[0]]:
-            m=re.fullmatch(r'([KW][A-Z]{2,3})(?:-(?:DT|TV))?',n.strip(),re.I)
-            if m: calls.add(m[1].upper())
+            m=parse(n)
+            if m and (local_source or m[0] in known): calls.add(m[0])
     markets=[m for m,v in MARKETS.items() if calls.intersection(v['stations'].split())]
-    return {'stationMarkets':markets,'geoKind':'local' if local_source else 'unverified','callSigns':sorted(calls)}
+    return {'stationMarkets':markets,'geoKind':'local' if calls or (local_source and not (e.get('platform') or e.get('distributionPlatform'))) else 'unverified','callSigns':sorted(calls)}

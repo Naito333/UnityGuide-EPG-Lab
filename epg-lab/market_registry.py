@@ -14,7 +14,7 @@ def load_registry(path, base):
         for row in reader:
             market,zone,call,source=(row[k].strip() for k in ('market','zone','call_sign','source'))
             call=call.upper()
-            if not market or not source or not re.fullmatch(r'[KW][A-Z]{2,3}',call): raise ValueError('Invalid registry row')
+            if not market or not source or not re.fullmatch(r'[KW](?:[A-Z]{2,3}|[0-9]{2}[A-Z]{2,3})',call): raise ValueError('Invalid registry row')
             # Windows may lack IANA tzdata; validate syntax here, browser handles IANA zones.
             if not re.fullmatch(r'[A-Za-z_+-]+(?:/[A-Za-z_+0-9-]+)+',zone): raise ValueError('Invalid time zone')
             try: ZoneInfo(zone)
