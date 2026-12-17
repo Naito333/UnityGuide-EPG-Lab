@@ -89,8 +89,9 @@ def plex_catalog():
         result.update({'station:'+key:next(iter(slugs)) for key,slugs in suffixes.items() if len(slugs)==1})
         print('Plex catalog identities:',len(result))
         return result
-    except (OSError,ValueError,KeyError,TypeError):
-        print('Plex catalog unavailable; retaining existing reviewed link rules')
+    except (OSError,ValueError,KeyError,TypeError) as exc:
+        # Avoid logging request URLs or authentication tokens.
+        print('Plex catalog unavailable:',type(exc).__name__,getattr(exc,'code',''),'; retaining existing reviewed link rules')
         return {}
 
 def collect(sources, paths, now, plex_links=None):
